@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>STE-COACH - Planificación y Progreso</title>
+
+    <!-- CONFIGURACIÓN PWA NATIVA PARA IPHONE (iOS) Y ANDROID -->
+    <meta name="theme-color" content="#1E40AF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="STE-COACH">
+    <meta name="application-name" content="STE-COACH">
+    <meta name="description" content="STE-COACH: Aplicación profesional de planificación de entrenamientos, 1RM, temporizador, readiness y análisis IA.">
+
+    <!-- Icono de App integrado en SVG Data URI (Logo Circular Negro STE-COACH) -->
+    <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%231e1b1b'/%3E%3Cstop offset='100%25' stop-color='%23050505'/%3E%3C/radialGradient%3E%3ClinearGradient id='shield' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ef4444'/%3E%3Cstop offset='55%25' stop-color='%23991b1b'/%3E%3Cstop offset='100%25' stop-color='%23e5e7eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='256' cy='256' r='254' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='232' fill='none' stroke='%23dc2626' stroke-width='3' stroke-dasharray='140 45 60 35'/%3E%3Ccircle cx='256' cy='256' r='198' fill='none' stroke='%23ffffff' stroke-width='2' stroke-opacity='0.6' stroke-dasharray='90 120'/%3E%3Cpath d='M165 155 L256 125 L347 155 L335 285 L256 342 L177 285 Z' fill='%23111111' stroke='url(%23shield)' stroke-width='10'/%3E%3Ccircle cx='256' cy='168' r='24' fill='%23e5e7eb'/%3E%3Cpath d='M238 164 Q256 150 274 164 Q276 184 256 190 Q236 184 238 164 Z' fill='%2318181b'/%3E%3Ccircle cx='248' cy='166' r='3' fill='%23ef4444'/%3E%3Ccircle cx='264' cy='166' r='3' fill='%23ef4444'/%3E%3Cpath d='M195 225 Q220 190 256 195 Q292 190 317 225 L325 275 L298 275 L288 235 L278 278 L234 278 L224 235 L214 275 L187 275 Z' fill='%23f3f4f6'/%3E%3Cpath d='M195 225 Q220 190 256 195 L256 278 L234 278 L224 235 L214 275 L187 275 Z' fill='%23ef4444' fill-opacity='0.78'/%3E%3Cpath d='M120 276 Q256 266 392 276' stroke='%23d1d5db' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Crect x='115' y='242' width='16' height='68' rx='5' fill='%23dc2626'/%3E%3Crect x='134' y='248' width='14' height='56' rx='4' fill='%23991b1b'/%3E%3Crect x='381' y='242' width='16' height='68' rx='5' fill='%23dc2626'/%3E%3Crect x='364' y='248' width='14' height='56' rx='4' fill='%23991b1b'/%3E%3Cpath d='M175 378 Q230 352 285 375 T350 365' stroke='%23ef4444' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M190 390 Q255 370 330 388' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link id="pwa-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23050505'/%3E%3Ccircle cx='256' cy='256' r='235' fill='%230a0a0a' stroke='%23dc2626' stroke-width='5'/%3E%3Cpath d='M165 155 L256 125 L347 155 L335 285 L256 342 L177 285 Z' fill='%23111111' stroke='%23ef4444' stroke-width='10'/%3E%3Ccircle cx='256' cy='168' r='24' fill='%23e5e7eb'/%3E%3Cpath d='M195 225 Q220 190 256 195 Q292 190 317 225 L325 275 L187 275 Z' fill='%23f3f4f6'/%3E%3Cpath d='M120 276 Q256 266 392 276' stroke='%23d1d5db' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Crect x='115' y='242' width='16' height='68' rx='5' fill='%23dc2626'/%3E%3Crect x='381' y='242' width='16' height='68' rx='5' fill='%23dc2626'/%3E%3C/svg%3E">
+    <link id="pwa-manifest-link" rel="manifest" href="">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js para gráficas de progreso real -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FAF9F6',
+                            100: '#F5F3EE',
+                            200: '#EAE6DD',
+                            300: '#DCD5C7',
+                        },
+                        brand: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            200: '#BFDBFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1E40AF',
+                            900: '#1E3A8A',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                        'pill': '0 10px 30px -5px rgba(15, 23, 42, 0.14)',
+                        'card': '0 2px 12px rgba(0, 0, 0, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E7E4DC;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            padding-top: env(safe-area-inset-top);
+        }
+
+        /* Contenedor simulador móvil en desktop, pantalla completa en móvil */
+        .app-shell {
+            background-color: #F5F3EE;
+            min-height: 100vh;
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.18);
+            overflow-x: hidden;
+            padding-bottom: calc(105px + env(safe-area-inset-bottom));
+        }
+
+        @media (min-width: 500px) {
+            body {
+                padding: 16px 0;
+            }
+            .app-shell {
+                min-height: calc(100vh - 32px);
+                border-radius: 38px;
+                border: 6px solid #FFFFFF;
+            }
+            .floating-nav-wrapper {
+                max-width: 468px;
+                bottom: 28px !important;
+            }
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .tab-content {
+            animation: fadeIn 0.22s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[420px] pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Main Mobile App Shell -->
+    <div class="app-shell" id="app-shell">
+        
+        <!-- Top Header & Quick Client Selector -->
+        <header class="sticky top-0 z-30 bg-[#F5F3EE]/90 backdrop-blur-md px-5 pt-4 pb-3 border-b border-cream-200/70">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="relative shrink-0">
+                        <img id="header-avatar" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=150&q=80" 
+                             onerror="this.src='https://placehold.co/100x100/1E40AF/FFFFFF?text=ST'"
+                             alt="Avatar Cliente" class="w-11 h-11 rounded-2xl object-cover border-2 border-white shadow-sm">
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-6 h-6 rounded-full overflow-hidden bg-black border border-red-600/50 shadow-sm shrink-0 flex items-center justify-center">
+                                <img id="app-brand-logo-header" src="" alt="Logo STE-COACH" class="w-full h-full object-cover rounded-full">
+                            </div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-800 bg-brand-100/90 px-2 py-0.5 rounded-full">STE-COACH</span>
+                            <span id="sheets-sync-badge" class="hidden text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sheets
+                            </span>
+                        </div>
+                        <div class="relative mt-0.5 flex items-center">
+                            <select id="client-selector" onchange="switchClient(this.value)" 
+                                    class="appearance-none bg-transparent font-display font-bold text-slate-900 text-base pr-6 truncate focus:outline-none cursor-pointer">
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 pointer-events-none -ml-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones rápidos: Temporizador + Calculadora Discos + Instalar App + Nuevo Cliente -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="toggleRestTimerDrawer()" title="Temporizador de descanso"
+                            class="w-9 h-9 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 flex items-center justify-center hover:bg-brand-100 active:scale-95 transition relative">
+                        <i data-lucide="timer" class="w-4 h-4"></i>
+                        <span id="timer-active-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-amber-500 rounded-full animate-ping"></span>
+                    </button>
+                    <button onclick="openPlateCalcModal()" title="Calculadora de discos en barra"
+                            class="w-9 h-9 rounded-2xl bg-white border border-cream-200 shadow-card flex items-center justify-center text-slate-700 hover:bg-cream-50 active:scale-95 transition">
+                        <i data-lucide="disc" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="openInstallModal()" title="Descargar / Instalar App en el móvil"
+                            class="w-9 h-9 rounded-2xl bg-brand-800 text-white shadow-card flex items-center justify-center hover:bg-brand-700 active:scale-95 transition">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="openNewClientModal()" title="Registrar nuevo cliente"
+                            class="w-9 h-9 rounded-2xl bg-white border border-cream-200 shadow-card flex items-center justify-center text-brand-800 hover:bg-brand-50 active:scale-95 transition">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- BARRA FLOTANTE DE TEMPORIZADOR DE DESCANSO INTELIGENTE -->
+        <div id="rest-timer-bar" class="hidden mx-4 mt-3 bg-slate-900 text-white p-3.5 rounded-2xl shadow-xl border border-slate-700 animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-brand-600 flex items-center justify-center">
+                        <i data-lucide="timer" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-blue-300 block">Descanso entre series</span>
+                        <span id="rest-timer-display" class="font-display font-extrabold text-2xl tracking-tight leading-none">01:30</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="adjustTimer(-15)" class="px-2 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700">-15s</button>
+                    <button onclick="adjustTimer(15)" class="px-2 py-1 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700">+15s</button>
+                    <button id="timer-play-pause-btn" onclick="toggleTimerPause()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-xs font-bold">
+                        Pausar
+                    </button>
+                    <button onclick="stopRestTimer()" class="p-1.5 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+                <button onclick="startRestTimer(60)" class="py-1.5 rounded-xl bg-slate-800 hover:bg-brand-800 text-[11px] font-bold transition">1:00 (Aisl.)</button>
+                <button onclick="startRestTimer(90)" class="py-1.5 rounded-xl bg-slate-800 hover:bg-brand-800 text-[11px] font-bold transition">1:30 (Hipert.)</button>
+                <button onclick="startRestTimer(120)" class="py-1.5 rounded-xl bg-slate-800 hover:bg-brand-800 text-[11px] font-bold transition">2:00 (Comp.)</button>
+                <button onclick="startRestTimer(180)" class="py-1.5 rounded-xl bg-slate-800 hover:bg-brand-800 text-[11px] font-bold transition">3:00 (Fuerza)</button>
+            </div>
+        </div>
+
+        <!-- BANNER FLOTANTE DE INSTALACIÓN EN TELÉFONO (SE OCULTA SI YA ESTÁ INSTALADA) -->
+        <div id="pwa-install-banner" class="mx-4 mt-3 bg-gradient-to-r from-brand-900 to-brand-700 text-white p-3 rounded-2xl shadow-md flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full overflow-hidden bg-black border border-white/25 flex items-center justify-center shrink-0">
+                    <img id="banner-brand-logo" src="" alt="STE-COACH" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="min-w-0">
+                    <p class="font-display font-bold text-xs truncate">Instalar STE-COACH en tu móvil</p>
+                    <p class="text-[10px] text-blue-200 truncate">Acceso directo desde tu pantalla de inicio</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="triggerPwaInstall()" class="bg-white text-brand-900 font-display font-bold text-[11px] px-3 py-1.5 rounded-xl shadow-sm hover:bg-blue-50 transition">
+                    Descargar
+                </button>
+                <button onclick="dismissInstallBanner()" class="text-blue-200 hover:text-white p-1">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT AREA (5 TABS) -->
+        <main id="main-content" class="px-4 pt-3 space-y-4">
+            <!-- Renderizado dinámico por JS -->
+        </main>
+
+        <!-- BOTTOM FLOATING PILL NAVIGATION (5 TABS) -->
+        <div class="floating-nav-wrapper fixed bottom-4 left-1/2 -translate-x-1/2 w-[94%] max-w-[445px] z-40">
+            <nav class="bg-white/95 backdrop-blur-lg border border-cream-200/90 shadow-pill rounded-[28px] p-1.5 flex items-center justify-between">
+                <button onclick="switchTab('hoy')" id="nav-hoy" class="nav-btn flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-[22px] transition-all duration-200">
+                    <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Hoy</span>
+                </button>
+                <button onclick="switchTab('rutina')" id="nav-rutina" class="nav-btn flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-[22px] transition-all duration-200">
+                    <i data-lucide="dumbbell" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Rutina</span>
+                </button>
+                <button onclick="switchTab('registro')" id="nav-registro" class="nav-btn flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-[22px] transition-all duration-200">
+                    <i data-lucide="clipboard-check" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Registro</span>
+                </button>
+                <button onclick="switchTab('calendario')" id="nav-calendario" class="nav-btn flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-[22px] transition-all duration-200">
+                    <i data-lucide="calendar" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Calendario</span>
+                </button>
+                <button onclick="switchTab('ajustes')" id="nav-ajustes" class="nav-btn flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-[22px] transition-all duration-200">
+                    <i data-lucide="settings" class="w-5 h-5 mb-0.5"></i>
+                    <span class="text-[11px] font-semibold tracking-tight">Ajustes</span>
+                </button>
+            </nav>
+        </div>
+
+    </div>
+
+    <!-- MODAL: GUÍA DE INSTALACIÓN EN IPHONE / ANDROID PARA EL CLIENTE -->
+    <div id="modal-install-app" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[28px] w-full max-w-[420px] p-6 shadow-2xl border border-cream-200 animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-12 h-12 rounded-full overflow-hidden bg-black border-2 border-red-600/40 flex items-center justify-center shadow-md shrink-0">
+                        <img id="modal-brand-logo" src="" alt="STE-COACH" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Instalar STE-COACH</h3>
+                        <p class="text-xs text-slate-500">Convierte STE-COACH en una App nativa</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-cream-100 flex items-center justify-center text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="native-install-btn-wrapper" class="hidden mb-4">
+                <button onclick="triggerNativePrompt()" class="w-full py-3.5 rounded-2xl bg-brand-800 hover:bg-brand-700 text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Instalar Ahora en este Dispositivo
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <!-- Instrucciones iPhone -->
+                <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                    <div class="flex items-center gap-2 font-display font-bold text-slate-900 mb-1.5">
+                        <span class="text-base">🍎</span> En iPhone (Safari)
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-600 leading-relaxed">
+                        <li>Abre el enlace de la app en <strong>Safari</strong>.</li>
+                        <li>Pulsa el botón <strong>Compartir</strong> (cuadrado con flecha hacia arriba) en la barra inferior.</li>
+                        <li>Baja y selecciona <strong>"Añadir a pantalla de inicio"</strong>.</li>
+                    </ol>
+                </div>
+
+                <!-- Instrucciones Android -->
+                <div class="p-3.5 rounded-2xl bg-brand-50/70 border border-brand-200/70">
+                    <div class="flex items-center gap-2 font-display font-bold text-brand-900 mb-1.5">
+                        <span class="text-base">🤖</span> En Android (Chrome)
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed">
+                        <li>Abre el enlace en <strong>Google Chrome</strong>.</li>
+                        <li>Pulsa los <strong>tres puntos (⋮)</strong> arriba a la derecha.</li>
+                        <li>Selecciona <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-cream-200 flex gap-2">
+                <button onclick="copyShareMessage()" class="flex-1 py-3 rounded-2xl bg-emerald-700 text-white font-display font-bold text-xs shadow-sm hover:bg-emerald-600 flex items-center justify-center gap-1.5">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Copiar Mensaje para Cliente
+                </button>
+                <button onclick="closeInstallModal()" class="px-4 py-3 rounded-2xl bg-cream-100 text-slate-700 font-semibold text-xs">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REGISTRAR NUEVO CLIENTE -->
+    <div id="modal-new-client" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[28px] w-full max-w-[420px] p-6 shadow-2xl border border-cream-200 animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center">
+                        <i data-lucide="user-plus" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Nuevo Cliente</h3>
+                        <p class="text-xs text-slate-500">Crea ficha y asigna planificación</p>
+                    </div>
+                </div>
+                <button onclick="closeNewClientModal()" class="w-8 h-8 rounded-full bg-cream-100 flex items-center justify-center text-slate-500 hover:text-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="createNewClient(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre y Apellidos *</label>
+                    <input type="text" id="nc-name" required placeholder="Ej. Laura García Martínez" 
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Correo Electrónico</label>
+                        <input type="email" id="nc-email" placeholder="cliente@correo.com" 
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Teléfono</label>
+                        <input type="tel" id="nc-phone" placeholder="+34 600 000 000" 
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Objetivo Principal</label>
+                        <select id="nc-goal" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-brand-600">
+                            <option value="Hipertrofia & Fuerza">Hipertrofia & Fuerza</option>
+                            <option value="Recomposición Corporal">Recomposición</option>
+                            <option value="Pérdida de Grasa">Pérdida de Grasa</option>
+                            <option value="Rendimiento Atlético">Rendimiento</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Días / Semana</label>
+                        <select id="nc-days" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-brand-600">
+                            <option value="4">4 días (L-M-J-V)</option>
+                            <option value="3">3 días (L-X-V)</option>
+                            <option value="5">5 días (L-M-X-J-V)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Plantilla de Planificación Base</label>
+                    <select id="nc-template" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-brand-600">
+                        <option value="samuel">Plantilla Avanzada 4 Días (Upper/Pierna/Empuje/Tirón - 98 series)</option>
+                        <option value="empty">Planificación desde cero (Personalizable)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Notas iniciales / Lesiones</label>
+                    <input type="text" id="nc-notes" placeholder="Ej. Sin molestias, prioridad tren superior..." 
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div class="pt-2 flex gap-2">
+                    <button type="button" onclick="closeNewClientModal()" class="flex-1 py-3 rounded-2xl bg-cream-100 text-slate-700 font-semibold text-sm">Cancelar</button>
+                    <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-800 text-white font-semibold text-sm shadow-md hover:bg-brand-700">Crear Atleta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: AÑADIR / EDITAR EJERCICIO EN RUTINA -->
+    <div id="modal-edit-exercise" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[28px] w-full max-w-[420px] p-6 shadow-2xl border border-cream-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-ex-title" class="font-display font-bold text-lg text-slate-900">Añadir Ejercicio</h3>
+                <button onclick="closeExerciseModal()" class="w-8 h-8 rounded-full bg-cream-100 flex items-center justify-center text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="saveExerciseForm(event)" class="space-y-3">
+                <input type="hidden" id="ex-day-key">
+                <input type="hidden" id="ex-index">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Grupo Muscular</label>
+                        <select id="ex-muscle" class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                            <option>PECHO</option>
+                            <option>ESPALDA</option>
+                            <option>HOMBRO</option>
+                            <option>CUÁDRICEPS</option>
+                            <option>FEMORAL</option>
+                            <option>GLÚTEO</option>
+                            <option>GEMELO</option>
+                            <option>ADUCTOR</option>
+                            <option>BÍCEPS</option>
+                            <option>TRÍCEPS</option>
+                            <option>ABDOMEN</option>
+                            <option>INTERVALOS</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">KG Objetivo</label>
+                        <input type="number" step="0.5" id="ex-kg" value="20" required class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre del Ejercicio</label>
+                    <input type="text" id="ex-name" required placeholder="Ej. Press Banca Inclinado" class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Series</label>
+                        <input type="number" min="1" max="8" id="ex-sets" value="3" required class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Reps Obj.</label>
+                        <input type="text" id="ex-reps" value="8-10" required class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">RIR / Int.</label>
+                        <select id="ex-rir" class="w-full px-2.5 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm">
+                            <option value="RIR 2">RIR 2</option>
+                            <option value="RIR 1">RIR 1</option>
+                            <option value="RIR 0">RIR 0</option>
+                            <option value="FALLO">FALLO</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pt-3 flex gap-2">
+                    <button type="button" onclick="closeExerciseModal()" class="flex-1 py-2.5 rounded-xl bg-cream-100 text-slate-700 font-semibold text-sm">Cancelar</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-800 text-white font-semibold text-sm">Guardar Ejercicio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CALCULADORA DE DISCOS POR LADO (BARRA OLÍMPICA) -->
+    <div id="modal-plate-calc" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[28px] w-full max-w-[390px] p-6 shadow-2xl border border-cream-200 animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-brand-50 text-brand-800 flex items-center justify-center">
+                        <i data-lucide="disc" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-slate-900">Calculadora de Discos</h3>
+                        <p class="text-[11px] text-slate-500">Peso exacto por cada lado de la barra</p>
+                    </div>
+                </div>
+                <button onclick="closePlateCalcModal()" class="w-8 h-8 rounded-full bg-cream-100 flex items-center justify-center text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 mb-4">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Peso Total Objetivo (kg)</label>
+                    <input type="number" step="2.5" id="calc-target-weight" value="100" oninput="calculatePlates()"
+                           class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 font-display font-extrabold text-base text-slate-900">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-600 mb-1">Peso Barra (kg)</label>
+                    <select id="calc-bar-weight" onchange="calculatePlates()" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 font-bold text-sm text-slate-800">
+                        <option value="20" selected>20 kg (Olímpica)</option>
+                        <option value="15">15 kg (Técnica)</option>
+                        <option value="10">10 kg (Z / Corta)</option>
+                        <option value="0">0 kg (Máquina)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="plate-calc-result" class="p-4 rounded-2xl bg-brand-50/80 border border-brand-200 text-center">
+                <!-- Calculado por JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 0. LOGO CIRCULAR NEGRO STE-COACH (SIN FONDO BLANCO) + MOTOR PWA DINÁMICO
+        // =========================================================================
+        const DEFAULT_STE_LOGO_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%231c1917'/%3E%3Cstop offset='100%25' stop-color='%23050505'/%3E%3C/radialGradient%3E%3ClinearGradient id='sh' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ef4444'/%3E%3Cstop offset='50%25' stop-color='%23991b1b'/%3E%3Cstop offset='100%25' stop-color='%23f3f4f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='256' cy='256' r='255' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='236' fill='none' stroke='%23dc2626' stroke-width='3' stroke-dasharray='150 40 70 30'/%3E%3Ccircle cx='256' cy='256' r='205' fill='none' stroke='%23ffffff' stroke-width='2' stroke-opacity='0.65' stroke-dasharray='95 110'/%3E%3Ccircle cx='256' cy='256' r='178' fill='none' stroke='%23ef4444' stroke-width='2' stroke-opacity='0.75' stroke-dasharray='45 65'/%3E%3Cpath d='M162 152 L256 122 L350 152 L336 286 L256 346 L176 286 Z' fill='%230f0f0f' stroke='url(%23sh)' stroke-width='11'/%3E%3Cpath d='M182 175 L215 190 L215 225 M330 175 L297 190 L297 225' stroke='%23ef4444' stroke-width='3' fill='none'/%3E%3Ccircle cx='256' cy='166' r='25' fill='%23e5e7eb'/%3E%3Cpath d='M237 162 Q256 148 275 162 Q277 183 256 190 Q235 183 237 162 Z' fill='%2318181b'/%3E%3Ccircle cx='248' cy='165' r='3.5' fill='%23ef4444'/%3E%3Ccircle cx='264' cy='165' r='3.5' fill='%23ef4444'/%3E%3Cpath d='M192 224 Q218 188 256 194 Q294 188 320 224 L328 276 L300 276 L290 234 L280 280 L232 280 L222 234 L212 276 L184 276 Z' fill='%23f9fafb'/%3E%3Cpath d='M192 224 Q218 188 256 194 L256 280 L232 280 L222 234 L212 276 L184 276 Z' fill='%23ef4444' fill-opacity='0.82'/%3E%3Cpath d='M114 278 Q256 266 398 278' stroke='%23e5e7eb' stroke-width='11' stroke-linecap='round' fill='none'/%3E%3Crect x='110' y='240' width='17' height='76' rx='5' fill='%23dc2626'/%3E%3Crect x='130' y='247' width='15' height='62' rx='4' fill='%23991b1b'/%3E%3Crect x='385' y='240' width='17' height='76' rx='5' fill='%23dc2626'/%3E%3Crect x='367' y='247' width='15' height='62' rx='4' fill='%23991b1b'/%3E%3Cpath d='M172 384 Q230 356 288 380 T354 368' stroke='%23ef4444' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M188 398 Q256 376 334 396' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E";
+
+        let deferredInstallPrompt = null;
+
+        function getActiveBrandLogo() {
+            return (appState && appState.appLogo && appState.appLogo.trim() !== '') ? appState.appLogo : DEFAULT_STE_LOGO_SVG;
+        }
+
+        function setupDynamicPWA() {
+            const iconSvg = getActiveBrandLogo();
+            const manifestObj = {
+                name: "STE-COACH - Entrenamiento Personalizado",
+                short_name: "STE-COACH",
+                description: "STE-COACH: Planificación avanzada, registro de cargas, 1RM, readiness y análisis IA.",
+                start_url: window.location.href,
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#F5F3EE",
+                theme_color: "#1E40AF",
+                icons: [
+                    { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestURL = URL.createObjectURL(manifestBlob);
+            const linkEl = document.getElementById('pwa-manifest-link');
+            if (linkEl) linkEl.setAttribute('href', manifestURL);
+            const favEl = document.getElementById('pwa-favicon');
+            if (favEl) favEl.setAttribute('href', iconSvg);
+            const appleEl = document.getElementById('pwa-apple-icon');
+            if (appleEl) appleEl.setAttribute('href', iconSvg);
+
+            if ('serviceWorker' in navigator) {
+                const swCode = "self.addEventListener('fetch', function(event) {});";
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                const nativeBtn = document.getElementById('native-install-btn-wrapper');
+                if (nativeBtn) nativeBtn.classList.remove('hidden');
+            });
+
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone || localStorage.getItem('coachpro_hide_install_banner') === '1') {
+                const banner = document.getElementById('pwa-install-banner');
+                if (banner) banner.classList.add('hidden');
+            }
+        }
+
+        function triggerPwaInstall() {
+            if (deferredInstallPrompt) {
+                triggerNativePrompt();
+            } else {
+                openInstallModal();
+            }
+        }
+
+        async function triggerNativePrompt() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast('¡Instalando STE-COACH en tu teléfono!', 'success');
+                dismissInstallBanner();
+            }
+            deferredInstallPrompt = null;
+            closeInstallModal();
+        }
+
+        function dismissInstallBanner() {
+            localStorage.setItem('coachpro_hide_install_banner', '1');
+            const banner = document.getElementById('pwa-install-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function openInstallModal() {
+            document.getElementById('modal-install-app').classList.remove('hidden');
+            document.getElementById('modal-install-app').classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeInstallModal() {
+            document.getElementById('modal-install-app').classList.add('hidden');
+            document.getElementById('modal-install-app').classList.remove('flex');
+        }
+
+        function copyShareMessage() {
+            const client = getActiveClient();
+            const url = window.location.href;
+            const msg = `¡Hola ${client.name.split(' ')[0]}! 💪 Aquí tienes tu App STE-COACH personalizada:\n\n🔗 ${url}\n\n📲 Para instalarla en tu teléfono:\n• En iPhone (Safari): Pulsa Compartir ⬆️ y "Añadir a pantalla de inicio".\n• En Android (Chrome): Pulsa los 3 puntos ⋮ arriba a la derecha y "Instalar aplicación".`;
+            const temp = document.createElement('textarea');
+            temp.value = msg;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Mensaje STE-COACH con enlace e instrucciones copiado', 'success');
+        }
+
+        // =========================================================================
+        // 0B. TEMPORIZADOR DE DESCANSO INTELIGENTE + SONIDO WEB AUDIO + CALC DISCOS
+        // =========================================================================
+        let restTimerInterval = null;
+        let restSecondsRemaining = 90;
+        let restTimerPaused = false;
+
+        function playBeepSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                [0, 0.22, 0.44].forEach((delay, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(i === 2 ? 880 : 660, audioCtx.currentTime + delay);
+                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + 0.18);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + delay);
+                    osc.stop(audioCtx.currentTime + delay + 0.18);
+                });
+            } catch (e) {}
+        }
+
+        function formatSeconds(sec) {
+            const m = Math.floor(Math.max(0, sec) / 60);
+            const s = Math.max(0, sec) % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function toggleRestTimerDrawer() {
+            const bar = document.getElementById('rest-timer-bar');
+            if (bar.classList.contains('hidden')) {
+                bar.classList.remove('hidden');
+                if (!restTimerInterval) startRestTimer(90);
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function startRestTimer(seconds) {
+            clearInterval(restTimerInterval);
+            restSecondsRemaining = seconds;
+            restTimerPaused = false;
+            const bar = document.getElementById('rest-timer-bar');
+            const dot = document.getElementById('timer-active-dot');
+            const btn = document.getElementById('timer-play-pause-btn');
+            bar.classList.remove('hidden');
+            dot.classList.remove('hidden');
+            btn.textContent = 'Pausar';
+            document.getElementById('rest-timer-display').textContent = formatSeconds(restSecondsRemaining);
+
+            restTimerInterval = setInterval(() => {
+                if (restTimerPaused) return;
+                restSecondsRemaining--;
+                document.getElementById('rest-timer-display').textContent = formatSeconds(restSecondsRemaining);
+                if (restSecondsRemaining <= 0) {
+                    clearInterval(restTimerInterval);
+                    restTimerInterval = null;
+                    dot.classList.add('hidden');
+                    playBeepSound();
+                    showToast('⏱️ ¡Tiempo de descanso completado! A por la siguiente serie', 'info');
+                }
+            }, 1000);
+        }
+
+        function adjustTimer(delta) {
+            restSecondsRemaining = Math.max(5, restSecondsRemaining + delta);
+            document.getElementById('rest-timer-display').textContent = formatSeconds(restSecondsRemaining);
+        }
+
+        function toggleTimerPause() {
+            restTimerPaused = !restTimerPaused;
+            document.getElementById('timer-play-pause-btn').textContent = restTimerPaused ? 'Reanudar' : 'Pausar';
+        }
+
+        function stopRestTimer() {
+            clearInterval(restTimerInterval);
+            restTimerInterval = null;
+            document.getElementById('rest-timer-bar').classList.add('hidden');
+            document.getElementById('timer-active-dot').classList.add('hidden');
+        }
+
+        function openPlateCalcModal() {
+            document.getElementById('modal-plate-calc').classList.remove('hidden');
+            document.getElementById('modal-plate-calc').classList.add('flex');
+            calculatePlates();
+            lucide.createIcons();
+        }
+
+        function closePlateCalcModal() {
+            document.getElementById('modal-plate-calc').classList.add('hidden');
+            document.getElementById('modal-plate-calc').classList.remove('flex');
+        }
+
+        function calculatePlates() {
+            const total = parseFloat(document.getElementById('calc-target-weight').value) || 0;
+            const bar = parseFloat(document.getElementById('calc-bar-weight').value) || 0;
+            const resEl = document.getElementById('plate-calc-result');
+            let perSide = (total - bar) / 2;
+
+            if (perSide <= 0) {
+                resEl.innerHTML = `<p class="text-xs font-bold text-slate-600">Solo necesitas la barra (${bar} kg) o un peso mayor.</p>`;
+                return;
+            }
+
+            const availablePlates = [25, 20, 15, 10, 5, 2.5, 1.25];
+            const chosen = [];
+            let rem = perSide;
+
+            availablePlates.forEach(p => {
+                while (rem >= p - 0.01) {
+                    chosen.push(p);
+                    rem = Math.round((rem - p) * 100) / 100;
+                }
+            });
+
+            const plateColors = {
+                25: 'bg-rose-600 text-white',
+                20: 'bg-brand-800 text-white',
+                15: 'bg-amber-500 text-slate-900',
+                10: 'bg-emerald-600 text-white',
+                5: 'bg-slate-800 text-white',
+                2.5: 'bg-slate-300 text-slate-900',
+                1.25: 'bg-slate-200 text-slate-800'
+            };
+
+            resEl.innerHTML = `
+                <p class="text-[11px] font-bold uppercase text-brand-800 mb-2">Cargar en CADA lado: <span class="text-sm font-extrabold">${perSide} kg</span></p>
+                <div class="flex flex-wrap items-center justify-center gap-1.5">
+                    ${chosen.map(p => `<span class="px-2.5 py-1.5 rounded-xl font-display font-extrabold text-xs shadow-sm ${plateColors[p] || 'bg-white'}">${p} kg</span>`).join('')}
+                </div>
+                ${rem > 0 ? `<p class="text-[10px] text-amber-700 mt-2 font-semibold">Resto sin disco exacto: ${rem} kg/lado</p>` : ''}
+            `;
+        }
+
+        // =========================================================================
+        // 1. ESTRUCTURA DE DATOS REAL DE SAMUEL TORREJÓN EXPÓSITO (EXTRAÍDA DEL PDF)
+        // =========================================================================
+        const SAMUEL_PLAN = {
+            lunes: {
+                id: 'lunes',
+                dayName: 'Lunes',
+                title: 'Upper',
+                focusTag: 'Sesión Base',
+                emoji: '💪',
+                exercises: [
+                    {
+                        muscle: 'HOMBRO',
+                        name: 'Elevaciones laterales mancuerna',
+                        targetKg: 14,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'FALLO', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'PECHO',
+                        name: 'Press pecho inclinado mancuerna',
+                        targetKg: 32,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'RIR 2', rirNum: 2 },
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'RIR 2', rirNum: 2 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 1', rirNum: 1 }
+                        ]
+                    },
+                    {
+                        muscle: 'ESPALDA',
+                        name: 'Remo Gironda unilateral',
+                        targetKg: 35,
+                        sets: [
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'HOMBRO',
+                        name: 'Elevaciones laterales en Y polea',
+                        targetKg: 10,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'FALLO', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'PECHO',
+                        name: 'Peck Deck',
+                        targetKg: 65,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'ESPALDA',
+                        name: 'Pull Over bilateral',
+                        targetKg: 30,
+                        sets: [
+                            { reps: '7-8', minR: 7, maxR: 8, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'HOMBRO',
+                        name: 'Reverse Flyes poleas',
+                        targetKg: 12.5,
+                        sets: [
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '12-15', minR: 12, maxR: 15, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    }
+                ]
+            },
+            martes: {
+                id: 'martes',
+                dayName: 'Martes',
+                title: 'Pierna',
+                focusTag: 'Sesión Base',
+                emoji: '🦵',
+                exercises: [
+                    {
+                        muscle: 'ADUCTOR',
+                        name: 'Aducción en máquina (lesión)',
+                        targetKg: 40,
+                        sets: [
+                            { reps: '9-10', minR: 9, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'CUÁDRICEPS',
+                        name: 'Isométricos 90 Kettlebell',
+                        targetKg: 24,
+                        sets: [
+                            { reps: '30-40s', minR: 30, maxR: 40, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '30-40s', minR: 30, maxR: 40, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '40s+', minR: 40, maxR: 50, rir: 'FALLO', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'CUÁDRICEPS',
+                        name: 'Box Squat Safety',
+                        targetKg: 90,
+                        sets: [
+                            { reps: '4-5', minR: 4, maxR: 5, rir: 'RIR 2', rirNum: 2 },
+                            { reps: '7-8', minR: 7, maxR: 8, rir: 'RIR 2', rirNum: 2 }
+                        ]
+                    },
+                    {
+                        muscle: 'FEMORAL',
+                        name: 'Femoral sentado',
+                        targetKg: 55,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '9-10', minR: 9, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'CUÁDRICEPS',
+                        name: 'Prensa bilateral',
+                        targetKg: 180,
+                        sets: [
+                            { reps: '12-15', minR: 12, maxR: 15, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 2', rirNum: 2 }
+                        ]
+                    },
+                    {
+                        muscle: 'FEMORAL',
+                        name: 'Femoral unilateral de pie',
+                        targetKg: 25,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'RIR 2', rirNum: 2 },
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'CUÁDRICEPS',
+                        name: 'Squat pendular',
+                        targetKg: 60,
+                        sets: [
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 1', rirNum: 1 }
+                        ]
+                    },
+                    {
+                        muscle: 'GLÚTEO',
+                        name: 'Hip Thrust bilateral e unilateral',
+                        targetKg: 110,
+                        sets: [
+                            { reps: '7-8', minR: 7, maxR: 8, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'GEMELO',
+                        name: 'Elevaciones de talón belt',
+                        targetKg: 85,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'FALLO', rirNum: 0 },
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'FALLO', rirNum: 0 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'FALLO', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'FALLO', rirNum: 0 }
+                        ]
+                    }
+                ]
+            },
+            jueves: {
+                id: 'jueves',
+                dayName: 'Jueves',
+                title: 'Pecho / Hombro / Tríceps',
+                focusTag: 'Sesión Foco',
+                emoji: '🔥',
+                exercises: [
+                    {
+                        muscle: 'HOMBRO',
+                        name: 'Elevaciones laterales mancuerna',
+                        targetKg: 14,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'FALLO', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'PECHO',
+                        name: 'Press pecho inclinado mancuerna',
+                        targetKg: 32,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'RIR 2', rirNum: 2 },
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'RIR 2', rirNum: 2 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 1', rirNum: 1 }
+                        ]
+                    },
+                    {
+                        muscle: 'HOMBRO',
+                        name: 'Elevaciones laterales en Y polea',
+                        targetKg: 10,
+                        sets: [
+                            { reps: '7-8', minR: 7, maxR: 8, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '9-10', minR: 9, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'FALLO', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'PECHO',
+                        name: 'Peck Deck',
+                        targetKg: 65,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'HOMBRO',
+                        name: 'Press Landmine unilateral',
+                        targetKg: 25,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 2', rirNum: 2 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 1', rirNum: 1 }
+                        ]
+                    },
+                    {
+                        muscle: 'TRÍCEPS',
+                        name: 'Press francés mancuerna',
+                        targetKg: 16,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '9-10', minR: 9, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'TRÍCEPS',
+                        name: 'Extensión tríceps bilateral V',
+                        targetKg: 27.5,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '9-10', minR: 9, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    }
+                ]
+            },
+            viernes: {
+                id: 'viernes',
+                dayName: 'Viernes',
+                title: 'Espalda / Bíceps',
+                focusTag: 'Sesión Foco',
+                emoji: '⚡',
+                exercises: [
+                    {
+                        muscle: 'ESPALDA',
+                        name: 'Remo en T',
+                        targetKg: 50,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 2', rirNum: 2 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 1', rirNum: 1 }
+                        ]
+                    },
+                    {
+                        muscle: 'ESPALDA',
+                        name: 'Remo Gironda',
+                        targetKg: 60,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'ESPALDA',
+                        name: 'Pull Over bilateral',
+                        targetKg: 30,
+                        sets: [
+                            { reps: '6-7', minR: 6, maxR: 7, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '8-9', minR: 8, maxR: 9, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-11', minR: 10, maxR: 11, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'ESPALDA',
+                        name: 'GHD',
+                        targetKg: 10,
+                        sets: [
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 1', rirNum: 1 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'BÍCEPS',
+                        name: 'Curl bilateral mancuerna',
+                        targetKg: 16,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '9-10', minR: 9, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'BÍCEPS',
+                        name: 'Curl polea bilateral',
+                        targetKg: 25,
+                        sets: [
+                            { reps: '6-8', minR: 6, maxR: 8, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '9-10', minR: 9, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '11-12', minR: 11, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'ABDOMEN',
+                        name: 'Crunch polea',
+                        targetKg: 35,
+                        sets: [
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'ABDOMEN',
+                        name: 'Rueda (chaleco)',
+                        targetKg: 10,
+                        sets: [
+                            { reps: '8-10', minR: 8, maxR: 10, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'FALLO', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'FALLO', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'ABDOMEN',
+                        name: 'Core Kettlebell rotación',
+                        targetKg: 16,
+                        sets: [
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 0', rirNum: 0 },
+                            { reps: '10-12', minR: 10, maxR: 12, rir: 'RIR 0', rirNum: 0 }
+                        ]
+                    },
+                    {
+                        muscle: 'INTERVALOS',
+                        name: 'Intervalos (Máximo y descanso activo)',
+                        targetKg: 0,
+                        sets: [
+                            { reps: '1 bloque', minR: 1, maxR: 1, rir: 'MÁXIMO', rirNum: 0 }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // =========================================================================
+        // 2. ESTADO GLOBAL Y PERSISTENCIA EN LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'coachpro_app_state_v1';
+
+        const DEFAULT_STATE = {
+            activeClientId: 'samuel-01',
+            activeTab: 'hoy',
+            selectedRoutineDay: 'lunes',
+            selectedRegisterDay: 'lunes',
+            selectedCalendarDay: 1,
+            appLogo: '',
+            compareDayKey: 'lunes',
+            compareLogAId: 'log-init-prev',
+            compareLogBId: 'log-init-1',
+            clients: [
+                {
+                    id: 'samuel-01',
+                    name: 'Samuel Torrejón Expósito',
+                    email: 'samuel.torrejon@ejemplo.com',
+                    phone: '+34 612 345 678',
+                    goal: 'Hipertrofia & Fuerza',
+                    daysPerWeek: 4,
+                    birthDate: '2001-05-14',
+                    sex: 'Hombre',
+                    height: 178,
+                    weight: 79.5,
+                    activityLevel: 'Activo (4-5 días/sem)',
+                    avatar: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=200&q=80',
+                    banner: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80',
+                    notes: 'Atención a molestia leve en aductor los martes. Frecuencia 2x en Empuje y Tirón.',
+                    googleFormsUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf_Ejemplo_Revision_Mensual/viewform',
+                    googleSheetsUrl: '',
+                    readiness: {
+                        date: '2026-12-01',
+                        sleep: 8,
+                        energy: 8,
+                        soreness: 4,
+                        stress: 3
+                    },
+                    reminders: [
+                        { id: 1, text: 'Controlar molestia en aductor en Martes de Pierna (calentar bien)', pinned: true },
+                        { id: 2, text: 'Respetar RIR 2 en las primeras 2 series de Press Inclinado', pinned: true },
+                        { id: 3, text: 'Subir +2.5 kg en Peck Deck si superas 12 reps limpias', pinned: false }
+                    ],
+                    plan: JSON.parse(JSON.stringify(SAMUEL_PLAN)),
+                    logs: [
+                        {
+                            id: 'log-init-prev',
+                            date: '2026-11-23',
+                            dayKey: 'lunes',
+                            dayTitle: 'Lunes · Upper',
+                            totalSets: 24,
+                            totalTonnage: 7080,
+                            entries: [
+                                {
+                                    exerciseName: 'Elevaciones laterales mancuerna',
+                                    muscle: 'HOMBRO',
+                                    targetKg: 14,
+                                    sets: [
+                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 1', actualKg: 12, actualReps: 6, actualRir: 'RIR 1' },
+                                        { setNum: 2, targetReps: '8-10', targetRir: 'RIR 0', actualKg: 12, actualReps: 8, actualRir: 'RIR 0' },
+                                        { setNum: 3, targetReps: '10-12', targetRir: 'FALLO', actualKg: 12, actualReps: 10, actualRir: 'FALLO' }
+                                    ]
+                                },
+                                {
+                                    exerciseName: 'Press pecho inclinado mancuerna',
+                                    muscle: 'PECHO',
+                                    targetKg: 32,
+                                    sets: [
+                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 2', actualKg: 30, actualReps: 7, actualRir: 'RIR 2' },
+                                        { setNum: 2, targetReps: '8-9', targetRir: 'RIR 2', actualKg: 30, actualReps: 8, actualRir: 'RIR 2' },
+                                        { setNum: 3, targetReps: '10-11', targetRir: 'RIR 1', actualKg: 30, actualReps: 10, actualRir: 'RIR 1' },
+                                        { setNum: 4, targetReps: '11-12', targetRir: 'RIR 1', actualKg: 30, actualReps: 11, actualRir: 'RIR 1' }
+                                    ]
+                                },
+                                {
+                                    exerciseName: 'Remo Gironda unilateral',
+                                    muscle: 'ESPALDA',
+                                    targetKg: 35,
+                                    sets: [
+                                        { setNum: 1, targetReps: '8-9', targetRir: 'RIR 1', actualKg: 32.5, actualReps: 9, actualRir: 'RIR 1' },
+                                        { setNum: 2, targetReps: '10-11', targetRir: 'RIR 1', actualKg: 32.5, actualReps: 10, actualRir: 'RIR 1' },
+                                        { setNum: 3, targetReps: '11-12', targetRir: 'RIR 0', actualKg: 32.5, actualReps: 11, actualRir: 'RIR 0' }
+                                    ]
+                                },
+                                {
+                                    exerciseName: 'Peck Deck',
+                                    muscle: 'PECHO',
+                                    targetKg: 65,
+                                    sets: [
+                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 0', actualKg: 60, actualReps: 8, actualRir: 'RIR 0' },
+                                        { setNum: 2, targetReps: '8-9', targetRir: 'RIR 0', actualKg: 60, actualReps: 10, actualRir: 'RIR 0' },
+                                        { setNum: 3, targetReps: '10-11', targetRir: 'RIR 0', actualKg: 60, actualReps: 11, actualRir: 'RIR 0' },
+                                        { setNum: 4, targetReps: '11-12', targetRir: 'RIR 0', actualKg: 60, actualReps: 12, actualRir: 'RIR 0' }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: 'log-init-1',
+                            date: '2026-11-30',
+                            dayKey: 'lunes',
+                            dayTitle: 'Lunes · Upper',
+                            totalSets: 24,
+                            totalTonnage: 7420,
+                            entries: [
+                                {
+                                    exerciseName: 'Elevaciones laterales mancuerna',
+                                    muscle: 'HOMBRO',
+                                    targetKg: 14,
+                                    sets: [
+                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 1', actualKg: 14, actualReps: 5, actualRir: 'RIR 0' },
+                                        { setNum: 2, targetReps: '8-10', targetRir: 'RIR 0', actualKg: 14, actualReps: 8, actualRir: 'RIR 0' },
+                                        { setNum: 3, targetReps: '10-12', targetRir: 'FALLO', actualKg: 12, actualReps: 11, actualRir: 'FALLO' }
+                                    ]
+                                },
+                                {
+                                    exerciseName: 'Press pecho inclinado mancuerna',
+                                    muscle: 'PECHO',
+                                    targetKg: 32,
+                                    sets: [
+                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 2', actualKg: 32, actualReps: 7, actualRir: 'RIR 0' },
+                                        { setNum: 2, targetReps: '8-9', targetRir: 'RIR 2', actualKg: 32, actualReps: 8, actualRir: 'RIR 1' },
+                                        { setNum: 3, targetReps: '10-11', targetRir: 'RIR 1', actualKg: 32, actualReps: 10, actualRir: 'RIR 1' },
+                                        { setNum: 4, targetReps: '11-12', targetRir: 'RIR 1', actualKg: 32, actualReps: 11, actualRir: 'RIR 1' }
+                                    ]
+                                },
+                                {
+                                    exerciseName: 'Remo Gironda unilateral',
+                                    muscle: 'ESPALDA',
+                                    targetKg: 35,
+                                    sets: [
+                                        { setNum: 1, targetReps: '8-9', targetRir: 'RIR 1', actualKg: 35, actualReps: 9, actualRir: 'RIR 1' },
+                                        { setNum: 2, targetReps: '10-11', targetRir: 'RIR 1', actualKg: 35, actualReps: 11, actualRir: 'RIR 1' },
+                                        { setNum: 3, targetReps: '11-12', targetRir: 'RIR 0', actualKg: 35, actualReps: 12, actualRir: 'RIR 0' }
+                                    ]
+                                },
+                                {
+                                    exerciseName: 'Peck Deck',
+                                    muscle: 'PECHO',
+                                    targetKg: 65,
+                                    sets: [
+                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 0', actualKg: 65, actualReps: 9, actualRir: 'RIR 0' },
+                                        { setNum: 2, targetReps: '8-9', targetRir: 'RIR 0', actualKg: 65, actualReps: 11, actualRir: 'RIR 0' },
+                                        { setNum: 3, targetReps: '10-11', targetRir: 'RIR 0', actualKg: 65, actualReps: 12, actualRir: 'RIR 0' },
+                                        { setNum: 4, targetReps: '11-12', targetRir: 'RIR 0', actualKg: 65, actualReps: 14, actualRir: 'RIR 0' }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        let appState = loadState();
+        let progressChartInstance = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+                const parsed = JSON.parse(raw);
+                return { ...DEFAULT_STATE, ...parsed };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+        }
+
+        function getActiveClient() {
+            return appState.clients.find(c => c.id === appState.activeClientId) || appState.clients[0];
+        }
+
+        // =========================================================================
+        // 3. UTILIDADES UI (TOASTS, HEADER, NAVEGACIÓN)
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-brand-900 text-white border-brand-700',
+                info: 'bg-slate-900 text-white border-slate-700',
+                warning: 'bg-amber-600 text-white border-amber-500'
+            };
+            toast.className = `px-4 py-3 rounded-2xl shadow-xl border text-xs font-medium flex items-center justify-between gap-2 backdrop-blur-md transition-all duration-300 ${colors[type] || colors.success}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function updateHeader() {
+            const client = getActiveClient();
+            const selector = document.getElementById('client-selector');
+            if (selector) {
+                selector.innerHTML = appState.clients.map(c =>
+                    `<option value="${c.id}" ${c.id === client.id ? 'selected' : ''}>${c.name}</option>`
+                ).join('');
+            }
+
+            const avatarEl = document.getElementById('header-avatar');
+            if (avatarEl && client.avatar) {
+                avatarEl.src = client.avatar;
+            }
+
+            const logoSrc = getActiveBrandLogo();
+            ['app-brand-logo-header', 'banner-brand-logo', 'modal-brand-logo'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.src = logoSrc;
+            });
+
+            const sheetsBadge = document.getElementById('sheets-sync-badge');
+            if (sheetsBadge) {
+                if (client.googleSheetsUrl && client.googleSheetsUrl.trim() !== '') {
+                    sheetsBadge.classList.remove('hidden');
+                } else {
+                    sheetsBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        function switchClient(clientId) {
+            appState.activeClientId = clientId;
+            saveState();
+            updateHeader();
+            renderCurrentTab();
+            showToast(`Perfil activo: ${getActiveClient().name}`);
+        }
+
+        function switchTab(tabId) {
+            appState.activeTab = tabId;
+            saveState();
+            updateNavButtons();
+            renderCurrentTab();
+            const shell = document.getElementById('app-shell');
+            if (shell) shell.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavButtons() {
+            const tabs = ['hoy', 'rutina', 'registro', 'calendario', 'ajustes'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`nav-${t}`);
+                if (!btn) return;
+                if (t === appState.activeTab) {
+                    btn.classList.add('bg-brand-800', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-500', 'hover:text-slate-800');
+                } else {
+                    btn.classList.remove('bg-brand-800', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-slate-500', 'hover:text-slate-800');
+                }
+            });
+        }
+
+        // =========================================================================
+        // 4. CÁLCULOS DE VOLUMEN, 1RM ESTIMADO (EPLEY) Y MOTOR DE ANÁLISIS IA
+        // =========================================================================
+        function estimate1RM(kg, reps) {
+            if (!kg || kg <= 0) return 0;
+            if (!reps || reps <= 1 || reps > 25) return Math.round(kg);
+            return Math.round(kg * (1 + reps / 30));
+        }
+
+        function getBestEstimated1RMs(client) {
+            const bests = {};
+            (client.logs || []).forEach(log => {
+                (log.entries || []).forEach(entry => {
+                    (entry.sets || []).forEach(s => {
+                        const e1rm = estimate1RM(s.actualKg, s.actualReps);
+                        if (!bests[entry.exerciseName] || e1rm > bests[entry.exerciseName].e1rm) {
+                            bests[entry.exerciseName] = {
+                                e1rm,
+                                kg: s.actualKg,
+                                reps: s.actualReps,
+                                date: log.date
+                            };
+                        }
+                    });
+                });
+            });
+            return bests;
+        }
+
+        function calculateReadinessScore(r) {
+            if (!r) return 80;
+            const sleep = r.sleep || 8;
+            const energy = r.energy || 8;
+            const invSoreness = 11 - (r.soreness || 4);
+            const invStress = 11 - (r.stress || 3);
+            return Math.min(100, Math.max(0, Math.round(((sleep + energy + invSoreness + invStress) / 40) * 100)));
+        }
+
+        function calculatePlanMetrics(plan) {
+            const days = ['lunes', 'martes', 'jueves', 'viernes'];
+            let weeklyTotalSets = 0;
+            let weeklyTotalTonnage = 0;
+            const weeklyByMuscle = {};
+            const perDay = {};
+
+            days.forEach(d => {
+                const dayObj = plan[d];
+                if (!dayObj) return;
+                let daySets = 0;
+                let dayTonnage = 0;
+                const dayMuscles = {};
+
+                dayObj.exercises.forEach(ex => {
+                    const numSets = ex.sets.length;
+                    daySets += numSets;
+                    weeklyTotalSets += numSets;
+
+                    dayMuscles[ex.muscle] = (dayMuscles[ex.muscle] || 0) + numSets;
+                    weeklyByMuscle[ex.muscle] = (weeklyByMuscle[ex.muscle] || 0) + numSets;
+
+                    ex.sets.forEach(s => {
+                        const avgReps = (s.minR + s.maxR) / 2 || 8;
+                        const vol = (ex.targetKg || 0) * avgReps;
+                        dayTonnage += vol;
+                        weeklyTotalTonnage += vol;
+                    });
+                });
+
+                perDay[d] = {
+                    totalSets: daySets,
+                    totalTonnage: Math.round(dayTonnage),
+                    byMuscle: dayMuscles
+                };
+            });
+
+            return {
+                weeklyTotalSets,
+                weeklyTotalTonnage: Math.round(weeklyTotalTonnage),
+                weeklyByMuscle,
+                perDay
+            };
+        }
+
+        function generateAIAnalysis(client) {
+            const logs = client.logs || [];
+            if (logs.length === 0) {
+                return {
+                    statusBadge: 'Sin registros previos',
+                    headline: 'Registra tu primera sesión para activar el análisis inteligente de cargas y RIR',
+                    goodItems: ['Planificación semanal lista para ejecutar'],
+                    adjustments: [
+                        'Comienza hoy respetando estrictamente los márgenes de RIR pautados (RIR 2 en básicos).'
+                    ]
+                };
+            }
+
+            const lastLog = logs[logs.length - 1];
+            const planDay = client.plan[lastLog.dayKey];
+            const goodItems = [];
+            const adjustments = [];
+            let errorCount = 0;
+
+            lastLog.entries.forEach(entry => {
+                const plannedEx = planDay ? planDay.exercises.find(e => e.name === entry.exerciseName) : null;
+                let exHasIssue = false;
+
+                entry.sets.forEach((s, idx) => {
+                    const plannedSet = plannedEx && plannedEx.sets[idx] ? plannedEx.sets[idx] : null;
+                    const minR = plannedSet ? plannedSet.minR : 6;
+                    const maxR = plannedSet ? plannedSet.maxR : 12;
+                    const targetKg = plannedEx ? plannedEx.targetKg : entry.targetKg;
+
+                    if (s.targetRir && s.actualRir && s.targetRir !== s.actualRir) {
+                        const targetNum = s.targetRir === 'FALLO' ? 0 : parseInt(s.targetRir.replace(/\D/g, '')) || 0;
+                        const actualNum = s.actualRir === 'FALLO' ? 0 : parseInt(s.actualRir.replace(/\D/g, '')) || 0;
+                        if (actualNum < targetNum) {
+                            adjustments.push(`<strong>RIR erróneo en ${entry.exerciseName} (S${s.setNum}):</strong> Hiciste ${s.actualRir} cuando tocaba ${s.targetRir}. Guárdate ${targetNum} repeticiones en recámara.`);
+                            exHasIssue = true;
+                            errorCount++;
+                        } else if (actualNum > targetNum) {
+                            adjustments.push(`<strong>Intensidad baja en ${entry.exerciseName} (S${s.setNum}):</strong> Dejaste ${s.actualRir} (tocaba ${s.targetRir}). Acércate más al fallo real.`);
+                            exHasIssue = true;
+                            errorCount++;
+                        }
+                    }
+
+                    if (s.actualKg < targetKg) {
+                        adjustments.push(`<strong>Menos KG en ${entry.exerciseName} (S${s.setNum}):</strong> Usaste ${s.actualKg} kg frente a los ${targetKg} kg pautados. Recupera la carga objetivo hoy.`);
+                        exHasIssue = true;
+                        errorCount++;
+                    } else if (s.actualKg > targetKg) {
+                        goodItems.push(`Sobrecarga aplicada en ${entry.exerciseName}: ${s.actualKg} kg (+${s.actualKg - targetKg} kg)`);
+                    }
+
+                    if (typeof s.actualReps === 'number' && minR < 25) {
+                        if (s.actualReps < minR) {
+                            adjustments.push(`<strong>Menos reps en ${entry.exerciseName} (S${s.setNum}):</strong> Hiciste ${s.actualReps} reps (objetivo ${s.targetReps}). Mantén los ${s.actualKg} kg hasta consolidar.`);
+                            exHasIssue = true;
+                            errorCount++;
+                        } else if (s.actualReps > maxR) {
+                            adjustments.push(`<strong>Más reps de las pautadas en ${entry.exerciseName} (S${s.setNum}):</strong> Lograste ${s.actualReps} reps (tope ${maxR}). <strong>Sube +2.5 kg</strong> hoy.`);
+                            exHasIssue = true;
+                            errorCount++;
+                        }
+                    }
+                });
+
+                if (!exHasIssue) {
+                    goodItems.push(`${entry.exerciseName} completado en rango exacto (${entry.sets.length} series)`);
+                }
+            });
+
+            if (goodItems.length === 0) {
+                goodItems.push(`Sesión ${lastLog.dayTitle} completada (${lastLog.totalSets} series registradas)`);
+            }
+
+            const uniqueAdjustments = [...new Set(adjustments)].slice(0, 5);
+            const uniqueGood = [...new Set(goodItems)].slice(0, 4);
+
+            const readinessPct = calculateReadinessScore(client.readiness);
+            if (readinessPct < 65) {
+                uniqueAdjustments.unshift(`<strong>Readiness bajo (${readinessPct}%):</strong> Sueño o fatiga comprometidos hoy. Mantén cargas sin subir peso y respeta estrictamente el RIR pautado.`);
+            } else if (readinessPct >= 85) {
+                uniqueGood.unshift(`Readiness óptimo (${readinessPct}%): Recuperación alta, día ideal para buscar progresión.`);
+            }
+
+            return {
+                statusBadge: errorCount === 0 ? 'Sesión Óptima' : 'Ajustes detectados',
+                headline: errorCount === 0 
+                    ? `Ejecución impecable en ${lastLog.dayTitle}. Estás listo para progresar cargas hoy.`
+                    : `Cumpliste el volumen de ${lastLog.dayTitle}, pero detecté ${errorCount} desajustes de RIR, reps o carga a corregir hoy:`,
+                goodItems: uniqueGood,
+                adjustments: uniqueAdjustments.length > 0 ? uniqueAdjustments : ['Mantén la progresión lineal actual y controla los tiempos de descanso.']
+            };
+        }
+
+        // =========================================================================
+        // 5. PESTAÑA 1: HOY
+        // =========================================================================
+        function renderHoyTab(client) {
+            const metrics = calculatePlanMetrics(client.plan);
+            const ai = generateAIAnalysis(client);
+            const completedSessions = client.logs.length;
+            const completedSets = client.logs.reduce((acc, l) => acc + (l.totalSets || 0), 0);
+            const r = client.readiness || { sleep: 8, energy: 8, soreness: 4, stress: 3 };
+            const readinessScore = calculateReadinessScore(r);
+
+            const todayKey = 'martes';
+            const todaySession = client.plan[todayKey] || client.plan.lunes;
+            const todayVol = metrics.perDay[todayKey] || { totalSets: 0, totalTonnage: 0 };
+
+            return `
+            <div class="tab-content space-y-4">
+                <!-- TARJETA SUPERIOR: MÉTRICAS SEMANALES -->
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200/80">
+                    <div class="grid grid-cols-2 gap-3 pb-3 border-b border-cream-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-medium text-slate-500">Series esta semana</p>
+                                <p class="font-display font-extrabold text-xl text-slate-900 leading-tight">
+                                    ${completedSets} <span class="text-xs font-semibold text-slate-400">de ${metrics.weeklyTotalSets}</span>
+                                </p>
+                                <div class="w-full h-1.5 bg-cream-200 rounded-full mt-1.5 overflow-hidden">
+                                    <div class="h-full bg-brand-700 rounded-full" style="width: ${Math.min(100, Math.round((completedSets / (metrics.weeklyTotalSets || 1)) * 100))}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 border-l border-cream-100 pl-3">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-50 text-brand-800 flex items-center justify-center shrink-0">
+                                <i data-lucide="dumbbell" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-medium text-slate-500">Gimnasio</p>
+                                <p class="font-display font-extrabold text-xl text-slate-900 leading-tight">
+                                    ${completedSessions} <span class="text-xs font-semibold text-slate-400">de ${client.daysPerWeek} días</span>
+                                </p>
+                                <div class="w-full h-1.5 bg-cream-200 rounded-full mt-1.5 overflow-hidden">
+                                    <div class="h-full bg-brand-600 rounded-full" style="width: ${Math.min(100, Math.round((completedSessions / client.daysPerWeek) * 100))}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-2.5 flex items-center justify-between text-xs text-slate-500">
+                        <span>Tonelaje objetivo semanal: <strong class="text-slate-800">${metrics.weeklyTotalTonnage.toLocaleString()} kg</strong></span>
+                        <span class="text-brand-700 font-semibold">Frec. 2x Sup.</span>
+                    </div>
+                </div>
+
+                <!-- CHECK-IN DE BIENESTAR Y FATIGA (READINESS SCORE) -->
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-xl bg-brand-50 text-brand-800 flex items-center justify-center">
+                                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <div>
+                                <h2 class="font-display font-bold text-sm text-slate-900">Estado Físico (Readiness)</h2>
+                                <p class="text-[10px] text-slate-400">Modula las recomendaciones de la IA hoy</p>
+                            </div>
+                        </div>
+                        <span class="font-display font-extrabold text-xs px-2.5 py-1 rounded-full ${readinessScore >= 80 ? 'bg-emerald-100 text-emerald-800' : readinessScore >= 65 ? 'bg-brand-100 text-brand-800' : 'bg-amber-100 text-amber-800'}">
+                            ${readinessScore}% Óptimo
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 text-center">
+                        ${[
+                            { key: 'sleep', label: 'Sueño', val: r.sleep, icon: '😴' },
+                            { key: 'energy', label: 'Energía', val: r.energy, icon: '⚡' },
+                            { key: 'soreness', label: 'Agujetas', val: r.soreness, icon: '🦵' },
+                            { key: 'stress', label: 'Estrés', val: r.stress, icon: '🧠' }
+                        ].map(item => `
+                            <button onclick="cycleReadiness('${item.key}')" class="p-2 rounded-2xl bg-cream-50 hover:bg-brand-50/70 border border-cream-200/80 transition">
+                                <span class="text-sm block">${item.icon}</span>
+                                <span class="text-[10px] font-bold text-slate-500 block mt-0.5">${item.label}</span>
+                                <span class="font-display font-extrabold text-xs text-brand-800">${item.val}/10</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- BLOQUE DE RECORDATORIOS FIJADOS -->
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200/80">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <h2 class="font-display font-bold text-sm text-slate-900">Recordatorios Fijados</h2>
+                        </div>
+                        <button onclick="toggleAddReminder()" class="text-xs font-semibold text-brand-700 hover:text-brand-800 flex items-center gap-1 bg-brand-50 px-2.5 py-1 rounded-full">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Fijar nota
+                        </button>
+                    </div>
+
+                    <form id="add-reminder-form" onsubmit="addReminder(event)" class="hidden mb-3 flex gap-2">
+                        <input type="text" id="new-reminder-input" placeholder="Ej. Subir 2kg en Remo Gironda..." required
+                               class="flex-1 px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                        <button type="submit" class="px-3 py-2 rounded-xl bg-brand-800 text-white text-xs font-semibold">Guardar</button>
+                    </form>
+
+                    <div class="space-y-2">
+                        ${client.reminders.map(rem => `
+                            <div class="flex items-start justify-between gap-2.5 p-2.5 rounded-2xl ${rem.pinned ? 'bg-amber-50/70 border border-amber-200/60' : 'bg-cream-50 border border-cream-200/50'}">
+                                <div class="flex items-start gap-2 text-xs text-slate-700">
+                                    <span class="mt-0.5 text-amber-600">📌</span>
+                                    <span class="leading-snug font-medium">${rem.text}</span>
+                                </div>
+                                <button onclick="deleteReminder(${rem.id})" class="text-slate-400 hover:text-rose-500 p-0.5 shrink-0">
+                                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        `).join('')}
+                        ${client.reminders.length === 0 ? '<p class="text-xs text-slate-400 text-center py-2">No hay recordatorios fijados.</p>' : ''}
+                    </div>
+                </div>
+
+                <!-- TARJETA AYUDANTE IA -->
+                <div class="bg-white rounded-[24px] p-5 shadow-soft border border-brand-200/70 relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-xl bg-brand-800 text-white flex items-center justify-center shadow-sm">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <div>
+                                <span class="font-display font-bold text-sm text-slate-900">Entrenador IA</span>
+                                <span class="text-xs text-slate-400 ml-1">· Análisis de Progresión</span>
+                            </div>
+                        </div>
+                        <button onclick="reanalyzeAI()" class="flex items-center gap-1 text-xs font-semibold text-slate-600 bg-cream-100 hover:bg-cream-200 px-2.5 py-1.5 rounded-full transition">
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i> Repasar
+                        </button>
+                    </div>
+
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100/90 text-amber-800 mb-2.5">
+                        ${ai.statusBadge}
+                    </span>
+
+                    <h3 class="font-display font-bold text-base text-slate-900 leading-snug mb-4">
+                        ${ai.headline}
+                    </h3>
+
+                    <div class="mb-4">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">BIEN EJECUTADO</p>
+                        <ul class="space-y-2">
+                            ${ai.goodItems.map(item => `
+                                <li class="flex items-start gap-2.5 text-xs text-slate-700">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="pt-3 border-t border-cream-200/80">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-700 mb-2">AJUSTES PARA LA SESIÓN DE HOY</p>
+                        <ul class="space-y-2.5">
+                            ${ai.adjustments.map(adj => `
+                                <li class="flex items-start gap-2.5 text-xs text-slate-700 bg-brand-50/60 p-2.5 rounded-xl border border-brand-100">
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-brand-700 shrink-0 mt-0.5"></i>
+                                    <span class="leading-relaxed">${adj}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TARJETA SESIÓN DE HOY -->
+                <div class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 rounded-[24px] p-5 text-white shadow-lg">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-lg">
+                                ${todaySession.emoji}
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-medium text-blue-200">Hoy · Martes 1 Dic</p>
+                                <h3 class="font-display font-extrabold text-xl tracking-tight">${todaySession.title}</h3>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">${todayVol.totalSets} series</span>
+                    </div>
+
+                    <p class="text-xs text-blue-100 mb-4">
+                        ${todaySession.exercises.length} ejercicios planificados · Volumen est. ${todayVol.totalTonnage.toLocaleString()} kg.
+                    </p>
+
+                    <div class="flex gap-2">
+                        <button onclick="startTodayWorkout('${todayKey}')" class="flex-1 bg-white text-brand-900 font-display font-bold text-xs py-3 px-4 rounded-2xl shadow-md hover:bg-blue-50 transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Registrar Sesión de Hoy
+                        </button>
+                        <button onclick="viewDayRoutine('${todayKey}')" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs py-3 px-3.5 rounded-2xl transition">
+                            Ver Rutina
+                        </button>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function toggleAddReminder() {
+            const form = document.getElementById('add-reminder-form');
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                document.getElementById('new-reminder-input').focus();
+            }
+        }
+
+        function addReminder(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-reminder-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const client = getActiveClient();
+            client.reminders.unshift({ id: Date.now(), text, pinned: true });
+            saveState();
+            renderCurrentTab();
+            showToast('Recordatorio fijado en Hoy');
+        }
+
+        function deleteReminder(id) {
+            const client = getActiveClient();
+            client.reminders = client.reminders.filter(r => r.id !== id);
+            saveState();
+            renderCurrentTab();
+        }
+
+        function reanalyzeAI() {
+            showToast('Ayudante IA actualizado con los últimos registros', 'info');
+            renderCurrentTab();
+        }
+
+        function startTodayWorkout(dayKey) {
+            appState.selectedRegisterDay = dayKey;
+            switchTab('registro');
+        }
+
+        function viewDayRoutine(dayKey) {
+            appState.selectedRoutineDay = dayKey;
+            switchTab('rutina');
+        }
+
+        function cycleReadiness(field) {
+            const client = getActiveClient();
+            if (!client.readiness) client.readiness = { sleep: 8, energy: 8, soreness: 4, stress: 3 };
+            client.readiness[field] = (client.readiness[field] % 10) + 1;
+            saveState();
+            renderCurrentTab();
+        }
+
+        // =========================================================================
+        // 6. PESTAÑA 2: RUTINA
+        // =========================================================================
+        function renderRutinaTab(client) {
+            const metrics = calculatePlanMetrics(client.plan);
+            const selectedDay = appState.selectedRoutineDay || 'lunes';
+            const dayTabs = [
+                { key: 'lunes', label: 'Lunes', sub: 'Upper' },
+                { key: 'martes', label: 'Martes', sub: 'Pierna' },
+                { key: 'jueves', label: 'Jueves', sub: 'Empuje' },
+                { key: 'viernes', label: 'Viernes', sub: 'Tirón' },
+                { key: 'resumen', label: 'Total', sub: '98 Ser.' }
+            ];
+
+            let contentHtml = '';
+
+            if (selectedDay === 'resumen') {
+                const sortedMuscles = Object.entries(metrics.weeklyByMuscle).sort((a, b) => b[1] - a[1]);
+                contentHtml = `
+                    <div class="bg-gradient-to-r from-brand-900 to-brand-700 rounded-[24px] p-5 text-white shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider font-bold text-blue-200">Distribución Semanal</span>
+                                <h3 class="font-display font-extrabold text-xl">Volumen Total: ${metrics.weeklyTotalSets} Series</h3>
+                            </div>
+                            <span class="bg-white/20 px-3 py-1.5 rounded-2xl text-xs font-bold">4 Sesiones</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/15 text-xs">
+                            <div>
+                                <span class="text-blue-200 block text-[11px]">Tonelaje Semanal Est.</span>
+                                <strong class="text-base font-display">${metrics.weeklyTotalTonnage.toLocaleString()} kg</strong>
+                            </div>
+                            <div>
+                                <span class="text-blue-200 block text-[11px]">Tren Superior</span>
+                                <strong class="text-sm font-display">Frecuencia 2x</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                        <h4 class="font-display font-bold text-sm text-slate-900 mb-3 flex items-center gap-2">
+                            <i data-lucide="calendar-days" class="w-4 h-4 text-brand-700"></i> Sesiones de la Semana
+                        </h4>
+                        <div class="space-y-2">
+                            ${['lunes', 'martes', 'jueves', 'viernes'].map(dk => {
+                                const d = client.plan[dk];
+                                const m = metrics.perDay[dk];
+                                return `
+                                <div onclick="selectRoutineDay('${dk}')" class="p-3 rounded-2xl bg-cream-50 hover:bg-brand-50/60 border border-cream-200/80 flex items-center justify-between cursor-pointer transition">
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="font-bold text-xs text-brand-800">${d.dayName}</span>
+                                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-slate-600 border border-cream-200">${d.focusTag}</span>
+                                        </div>
+                                        <p class="font-display font-bold text-sm text-slate-900 mt-0.5">${d.title}</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="font-display font-extrabold text-brand-800 text-sm block">${m.totalSets} series</span>
+                                        <span class="text-[11px] text-slate-500">${m.totalTonnage.toLocaleString()} kg</span>
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-display font-bold text-sm text-slate-900">Series por Grupo Muscular</h4>
+                            <span class="text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full">Total: ${metrics.weeklyTotalSets}</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${sortedMuscles.map(([muscle, count]) => {
+                                const pct = Math.round((count / metrics.weeklyTotalSets) * 100);
+                                return `
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-bold text-slate-700">${muscle}</span>
+                                        <span class="font-semibold text-slate-900">${count} series <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+                                    </div>
+                                    <div class="w-full h-2 bg-cream-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-700 rounded-full" style="width: ${Math.min(100, pct * 4.5)}%"></div>
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                const dayObj = client.plan[selectedDay];
+                const dayVol = metrics.perDay[selectedDay];
+
+                contentHtml = `
+                    <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-800 bg-brand-50 px-2.5 py-0.5 rounded-full">${dayObj.dayName}</span>
+                                    <span class="text-xs font-semibold text-slate-500">${dayObj.focusTag}</span>
+                                </div>
+                                <h2 class="font-display font-extrabold text-xl text-slate-900 mt-1">${dayObj.title}</h2>
+                            </div>
+                            <button onclick="openAddExerciseModal('${selectedDay}')" class="bg-brand-800 text-white text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1 shadow-sm hover:bg-brand-700">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ejercicio
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 mb-3">
+                            <div class="bg-brand-800 text-white p-3 rounded-2xl">
+                                <span class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Volumen Sesión</span>
+                                <p class="font-display font-extrabold text-lg">${dayVol.totalSets} Series</p>
+                            </div>
+                            <div class="bg-cream-100 text-slate-900 p-3 rounded-2xl">
+                                <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Tonelaje Objetivo</span>
+                                <p class="font-display font-extrabold text-lg">${dayVol.totalTonnage.toLocaleString()} kg</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Volumen por Grupo Muscular (Sesión)</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${Object.entries(dayVol.byMuscle).map(([m, s]) => `
+                                    <span class="text-xs font-semibold bg-brand-50 text-brand-800 border border-brand-200/70 px-2.5 py-1 rounded-xl">
+                                        ${m} (${s})
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        ${dayObj.exercises.map((ex, exIdx) => {
+                            const exTonnage = Math.round(ex.sets.reduce((acc, s) => acc + ((ex.targetKg || 0) * ((s.minR + s.maxR) / 2 || 8)), 0));
+                            return `
+                            <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200/90">
+                                <div class="flex items-start justify-between gap-2 mb-2.5">
+                                    <div>
+                                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md mb-1">
+                                            ${ex.muscle}
+                                        </span>
+                                        <h3 class="font-display font-bold text-base text-slate-900 leading-snug">${ex.name}</h3>
+                                    </div>
+                                    <div class="flex items-center gap-1 shrink-0">
+                                        <button onclick="openEditExerciseModal('${selectedDay}', ${exIdx})" class="p-1.5 rounded-xl bg-cream-100 text-slate-600 hover:text-brand-800" title="Editar">
+                                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                        <button onclick="deleteExercise('${selectedDay}', ${exIdx})" class="p-1.5 rounded-xl bg-cream-100 text-slate-600 hover:text-rose-600" title="Eliminar">
+                                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2 mb-3 text-xs">
+                                    <span class="bg-slate-900 text-white font-bold px-2.5 py-1 rounded-xl">${ex.sets.length} Series</span>
+                                    <span class="bg-blue-50 text-brand-800 font-bold px-2.5 py-1 rounded-xl border border-brand-200/60">${ex.targetKg} KG</span>
+                                    <span class="bg-cream-100 text-slate-700 font-semibold px-2.5 py-1 rounded-xl">Vol: ${exTonnage} kg</span>
+                                </div>
+
+                                <div class="grid grid-cols-${Math.min(4, ex.sets.length)} gap-1.5">
+                                    ${ex.sets.map((s, sIdx) => {
+                                        const isFallo = s.rir.includes('FALLO') || s.rir.includes('MÁX');
+                                        const isRir0 = s.rir === 'RIR 0';
+                                        const badgeColor = isFallo 
+                                            ? 'bg-rose-50 text-rose-700 border-rose-200' 
+                                            : isRir0 
+                                                ? 'bg-amber-50 text-amber-800 border-amber-200' 
+                                                : 'bg-brand-50 text-brand-800 border-brand-200';
+                                        return `
+                                        <div class="bg-cream-50/90 border border-cream-200 rounded-2xl p-2 text-center">
+                                            <span class="block text-[10px] font-bold text-slate-400">S${sIdx + 1}</span>
+                                            <span class="block font-display font-bold text-xs text-slate-900 my-0.5">${s.reps}</span>
+                                            <span class="inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border ${badgeColor}">
+                                                ${s.rir}
+                                            </span>
+                                        </div>`;
+                                    }).join('')}
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            return `
+            <div class="tab-content space-y-4">
+                <div class="bg-white p-1.5 rounded-[22px] shadow-card border border-cream-200 flex gap-1 overflow-x-auto no-scrollbar">
+                    ${dayTabs.map(t => {
+                        const active = selectedDay === t.key;
+                        return `
+                        <button onclick="selectRoutineDay('${t.key}')" 
+                                class="flex-1 min-w-[64px] py-2 px-2 rounded-2xl text-center transition-all ${active ? 'bg-brand-800 text-white shadow-sm' : 'text-slate-600 hover:bg-cream-100'}">
+                            <span class="block font-display font-bold text-xs">${t.label}</span>
+                            <span class="block text-[10px] ${active ? 'text-blue-200' : 'text-slate-400'}">${t.sub}</span>
+                        </button>`;
+                    }).join('')}
+                </div>
+
+                ${contentHtml}
+            </div>
+            `;
+        }
+
+        function selectRoutineDay(dayKey) {
+            appState.selectedRoutineDay = dayKey;
+            saveState();
+            renderCurrentTab();
+        }
+
+        function openAddExerciseModal(dayKey) {
+            document.getElementById('modal-ex-title').textContent = 'Añadir Ejercicio';
+            document.getElementById('ex-day-key').value = dayKey;
+            document.getElementById('ex-index').value = '-1';
+            document.getElementById('ex-name').value = '';
+            document.getElementById('ex-kg').value = '20';
+            document.getElementById('ex-sets').value = '3';
+            document.getElementById('ex-reps').value = '8-10';
+            document.getElementById('modal-edit-exercise').classList.remove('hidden');
+            document.getElementById('modal-edit-exercise').classList.add('flex');
+        }
+
+        function openEditExerciseModal(dayKey, idx) {
+            const client = getActiveClient();
+            const ex = client.plan[dayKey].exercises[idx];
+            document.getElementById('modal-ex-title').textContent = 'Editar Ejercicio';
+            document.getElementById('ex-day-key').value = dayKey;
+            document.getElementById('ex-index').value = idx;
+            document.getElementById('ex-muscle').value = ex.muscle;
+            document.getElementById('ex-name').value = ex.name;
+            document.getElementById('ex-kg').value = ex.targetKg;
+            document.getElementById('ex-sets').value = ex.sets.length;
+            document.getElementById('ex-reps').value = ex.sets[0]?.reps || '8-10';
+            document.getElementById('ex-rir').value = ex.sets[0]?.rir || 'RIR 1';
+            document.getElementById('modal-edit-exercise').classList.remove('hidden');
+            document.getElementById('modal-edit-exercise').classList.add('flex');
+        }
+
+        function closeExerciseModal() {
+            document.getElementById('modal-edit-exercise').classList.add('hidden');
+            document.getElementById('modal-edit-exercise').classList.remove('flex');
+        }
+
+        function saveExerciseForm(e) {
+            e.preventDefault();
+            const dayKey = document.getElementById('ex-day-key').value;
+            const idx = parseInt(document.getElementById('ex-index').value);
+            const muscle = document.getElementById('ex-muscle').value;
+            const name = document.getElementById('ex-name').value.trim();
+            const targetKg = parseFloat(document.getElementById('ex-kg').value) || 0;
+            const numSets = parseInt(document.getElementById('ex-sets').value) || 3;
+            const repsStr = document.getElementById('ex-reps').value.trim();
+            const rirStr = document.getElementById('ex-rir').value;
+
+            const parts = repsStr.split('-').map(n => parseInt(n));
+            const minR = parts[0] || 8;
+            const maxR = parts[1] || minR;
+            const rirNum = rirStr === 'FALLO' ? 0 : parseInt(rirStr.replace(/\D/g, '')) || 0;
+
+            const setsArr = Array.from({ length: numSets }, () => ({
+                reps: repsStr, minR, maxR, rir: rirStr, rirNum
+            }));
+
+            const client = getActiveClient();
+            const newEx = { muscle, name, targetKg, sets: setsArr };
+
+            if (idx >= 0) {
+                client.plan[dayKey].exercises[idx] = newEx;
+                showToast('Ejercicio actualizado correctamente');
+            } else {
+                client.plan[dayKey].exercises.push(newEx);
+                showToast('Ejercicio añadido a la rutina');
+            }
+
+            saveState();
+            closeExerciseModal();
+            renderCurrentTab();
+        }
+
+        function deleteExercise(dayKey, idx) {
+            const client = getActiveClient();
+            client.plan[dayKey].exercises.splice(idx, 1);
+            saveState();
+            renderCurrentTab();
+            showToast('Ejercicio eliminado', 'warning');
+        }
+
+        // =========================================================================
+        // 7. PESTAÑA 3: REGISTRO Y MONITORIZACIÓN REAL
+        // =========================================================================
+        function renderRegistroTab(client) {
+            const regDayKey = appState.selectedRegisterDay || 'lunes';
+            const dayObj = client.plan[regDayKey] || client.plan.lunes;
+            const todayStr = new Date().toISOString().split('T')[0];
+
+            return `
+            <div class="tab-content space-y-4">
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h2 class="font-display font-extrabold text-lg text-slate-900">Registro de Sesión</h2>
+                            <p class="text-xs text-slate-500">Monitoriza KG, Reps y RIR real por serie</p>
+                        </div>
+                        <input type="date" id="reg-date" value="${todayStr}" class="text-xs font-semibold bg-cream-100 border border-cream-200 rounded-xl px-2.5 py-1.5 text-slate-700">
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-1.5">
+                        ${['lunes', 'martes', 'jueves', 'viernes'].map(dk => {
+                            const d = client.plan[dk];
+                            const active = regDayKey === dk;
+                            return `
+                            <button onclick="selectRegisterDay('${dk}')" class="py-2 px-1 rounded-xl text-center border transition ${active ? 'bg-brand-800 text-white border-brand-800 font-bold' : 'bg-cream-50 text-slate-600 border-cream-200 font-medium'}">
+                                <span class="block text-xs">${d.dayName}</span>
+                                <span class="block text-[9px] opacity-80 truncate">${d.title.split('/')[0]}</span>
+                            </button>`;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <form id="workout-log-form" onsubmit="saveWorkoutLog(event)" class="space-y-3">
+                    ${dayObj.exercises.map((ex, exIdx) => `
+                        <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <div>
+                                    <span class="text-[10px] font-extrabold text-brand-700 uppercase">${ex.muscle}</span>
+                                    <h3 class="font-display font-bold text-sm text-slate-900">${ex.name}</h3>
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-500 bg-cream-100 px-2 py-0.5 rounded-lg">Obj: ${ex.targetKg} kg</span>
+                            </div>
+
+                            <div class="space-y-2 mt-2.5">
+                                <div class="grid grid-cols-12 gap-1.5 text-[10px] font-bold text-slate-400 px-1">
+                                    <div class="col-span-2">SERIE</div>
+                                    <div class="col-span-3">OBJETIVO</div>
+                                    <div class="col-span-2 text-center">KG</div>
+                                    <div class="col-span-2 text-center">REPS</div>
+                                    <div class="col-span-3 text-center">RIR REAL</div>
+                                </div>
+
+                                ${ex.sets.map((s, sIdx) => `
+                                    <div class="grid grid-cols-12 gap-1.5 items-center bg-cream-50 p-1.5 rounded-xl border border-cream-200/70">
+                                        <div class="col-span-2 font-display font-bold text-xs text-slate-700 pl-1">
+                                            S${sIdx + 1}
+                                            <span id="e1rm_${exIdx}_${sIdx}" class="block text-[9px] font-semibold text-brand-700">1RM ${estimate1RM(ex.targetKg, s.minR)}k</span>
+                                        </div>
+                                        <div class="col-span-3 text-[10px] leading-tight">
+                                            <span class="font-bold text-slate-800 block">${s.reps}</span>
+                                            <span class="text-brand-700 font-semibold">${s.rir}</span>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <input type="number" step="0.5" name="kg_${exIdx}_${sIdx}" value="${ex.targetKg}" required
+                                                   oninput="updateLive1RM(${exIdx}, ${sIdx})"
+                                                   class="w-full text-center font-bold text-xs bg-white border border-cream-200 rounded-lg py-1.5 focus:outline-none focus:border-brand-600">
+                                        </div>
+                                        <div class="col-span-2">
+                                            <input type="number" name="reps_${exIdx}_${sIdx}" value="${s.minR}" required
+                                                   oninput="updateLive1RM(${exIdx}, ${sIdx})"
+                                                   class="w-full text-center font-bold text-xs bg-white border border-cream-200 rounded-lg py-1.5 focus:outline-none focus:border-brand-600">
+                                        </div>
+                                        <div class="col-span-3 flex items-center gap-1">
+                                            <select name="rir_${exIdx}_${sIdx}" class="w-full text-[11px] font-bold bg-white border border-cream-200 rounded-lg py-1.5 px-1 text-center focus:outline-none focus:border-brand-600">
+                                                <option value="RIR 2" ${s.rir === 'RIR 2' ? 'selected' : ''}>RIR 2</option>
+                                                <option value="RIR 1" ${s.rir === 'RIR 1' ? 'selected' : ''}>RIR 1</option>
+                                                <option value="RIR 0" ${s.rir === 'RIR 0' ? 'selected' : ''}>RIR 0</option>
+                                                <option value="FALLO" ${s.rir === 'FALLO' ? 'selected' : ''}>FALLO</option>
+                                            </select>
+                                            <button type="button" onclick="startRestTimer(90)" title="Iniciar descanso 90s" class="p-1.5 rounded-lg bg-brand-100 text-brand-800 hover:bg-brand-200 shrink-0">
+                                                <i data-lucide="timer" class="w-3 h-3"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+
+                    <button type="submit" class="w-full py-3.5 rounded-[22px] bg-brand-800 hover:bg-brand-700 text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Guardar Sesión y Actualizar IA
+                    </button>
+                </form>
+
+                <!-- RÉCORDS PERSONALES (1RM ESTIMADO AUTOMÁTICO) -->
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-slate-900">Récords Personales (1RM Est.)</h3>
+                                <p class="text-[11px] text-slate-500">Cálculo automático de fuerza máxima (Epley)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${Object.entries(getBestEstimated1RMs(client)).slice(0, 6).map(([exName, pr]) => `
+                            <div class="p-2.5 rounded-2xl bg-cream-50 border border-cream-200/80">
+                                <p class="text-[11px] font-bold text-slate-800 truncate">${exName}</p>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span class="font-display font-extrabold text-sm text-brand-800">${pr.e1rm} kg</span>
+                                    <span class="text-[10px] text-slate-500">${pr.kg}k × ${pr.reps}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-900">Evolución de Tonelaje Real</h3>
+                            <p class="text-[11px] text-slate-500">Monitorización histórica de volumen levantado (kg)</p>
+                        </div>
+                        <span class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">${client.logs.length} sesiones</span>
+                    </div>
+                    <div class="h-44 w-full">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- COMPARATIVA DE SESIONES EN EL TIEMPO -->
+                ${renderSessionComparisonCard(client)}
+
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                    <h3 class="font-display font-bold text-sm text-slate-900 mb-3">Historial de Registros</h3>
+                    <div class="space-y-2.5">
+                        ${[...client.logs].reverse().map(log => `
+                            <div class="p-3 rounded-2xl bg-cream-50 border border-cream-200 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold text-brand-700 uppercase">${log.date}</span>
+                                    <p class="font-display font-bold text-sm text-slate-900">${log.dayTitle}</p>
+                                    <span class="text-[11px] text-slate-500">${log.totalSets} series completadas</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-display font-extrabold text-sm text-slate-900 block">${log.totalTonnage.toLocaleString()} kg</span>
+                                    <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Analizado IA</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function selectRegisterDay(dayKey) {
+            appState.selectedRegisterDay = dayKey;
+            saveState();
+            renderCurrentTab();
+        }
+
+        function updateLive1RM(exIdx, sIdx) {
+            const kgEl = document.querySelector(`input[name="kg_${exIdx}_${sIdx}"]`);
+            const repsEl = document.querySelector(`input[name="reps_${exIdx}_${sIdx}"]`);
+            const badgeEl = document.getElementById(`e1rm_${exIdx}_${sIdx}`);
+            if (!kgEl || !repsEl || !badgeEl) return;
+            const e1rm = estimate1RM(parseFloat(kgEl.value) || 0, parseInt(repsEl.value) || 0);
+            badgeEl.textContent = `1RM ${e1rm}k`;
+        }
+
+        function saveWorkoutLog(e) {
+            e.preventDefault();
+            const client = getActiveClient();
+            const regDayKey = appState.selectedRegisterDay || 'lunes';
+            const dayObj = client.plan[regDayKey];
+            const dateVal = document.getElementById('reg-date').value || new Date().toISOString().split('T')[0];
+            const formData = new FormData(e.target);
+
+            let totalSets = 0;
+            let totalTonnage = 0;
+            const entries = [];
+
+            dayObj.exercises.forEach((ex, exIdx) => {
+                const loggedSets = [];
+                ex.sets.forEach((s, sIdx) => {
+                    const actualKg = parseFloat(formData.get(`kg_${exIdx}_${sIdx}`)) || 0;
+                    const actualReps = parseInt(formData.get(`reps_${exIdx}_${sIdx}`)) || 0;
+                    const actualRir = formData.get(`rir_${exIdx}_${sIdx}`) || s.rir;
+
+                    totalSets++;
+                    totalTonnage += actualKg * (actualReps > 25 ? 1 : actualReps);
+
+                    loggedSets.push({
+                        setNum: sIdx + 1,
+                        targetReps: s.reps,
+                        targetRir: s.rir,
+                        actualKg,
+                        actualReps,
+                        actualRir
+                    });
+                });
+
+                entries.push({
+                    exerciseName: ex.name,
+                    muscle: ex.muscle,
+                    targetKg: ex.targetKg,
+                    sets: loggedSets
+                });
+            });
+
+            client.logs.push({
+                id: 'log-' + Date.now(),
+                date: dateVal,
+                dayKey: regDayKey,
+                dayTitle: `${dayObj.dayName} · ${dayObj.title}`,
+                totalSets,
+                totalTonnage: Math.round(totalTonnage),
+                entries
+            });
+
+            saveState();
+            showToast('¡Sesión guardada! El Ayudante IA ha actualizado tus recomendaciones', 'success');
+            switchTab('hoy');
+        }
+
+        function renderSessionComparisonCard(client) {
+            const compDayKey = appState.compareDayKey || 'lunes';
+            const dayLogs = (client.logs || []).filter(l => l.dayKey === compDayKey);
+
+            let logA = dayLogs.find(l => l.id === appState.compareLogAId) || dayLogs[0] || null;
+            let logB = dayLogs.find(l => l.id === appState.compareLogBId) || (dayLogs.length > 1 ? dayLogs[dayLogs.length - 1] : dayLogs[0]) || null;
+
+            let comparisonBody = '';
+            if (dayLogs.length < 2) {
+                comparisonBody = `
+                    <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 text-center">
+                        <p class="text-xs font-semibold text-slate-600">Necesitas al menos <strong>2 sesiones registradas</strong> de este bloque para comparar su evolución en el tiempo.</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Actualmente tienes ${dayLogs.length} sesión(es) en ${client.plan[compDayKey]?.dayName || compDayKey}.</p>
+                    </div>
+                `;
+            } else {
+                const diffTonnage = (logB.totalTonnage || 0) - (logA.totalTonnage || 0);
+                const diffPct = logA.totalTonnage > 0 ? ((diffTonnage / logA.totalTonnage) * 100).toFixed(1) : '0.0';
+                const isPositive = diffTonnage >= 0;
+
+                const exerciseRows = (logB.entries || []).map(entryB => {
+                    const entryA = (logA.entries || []).find(e => e.exerciseName === entryB.exerciseName);
+                    const maxKgB = Math.max(...entryB.sets.map(s => s.actualKg || 0));
+                    const repsB = entryB.sets.reduce((acc, s) => acc + (s.actualReps || 0), 0);
+                    const e1rmB = Math.max(...entryB.sets.map(s => estimate1RM(s.actualKg, s.actualReps)));
+
+                    const maxKgA = entryA ? Math.max(...entryA.sets.map(s => s.actualKg || 0)) : 0;
+                    const repsA = entryA ? entryA.sets.reduce((acc, s) => acc + (s.actualReps || 0), 0) : 0;
+                    const e1rmA = entryA ? Math.max(...entryA.sets.map(s => estimate1RM(s.actualKg, s.actualReps))) : 0;
+
+                    const dKg = Math.round((maxKgB - maxKgA) * 10) / 10;
+                    const dReps = repsB - repsA;
+                    const d1rm = e1rmB - e1rmA;
+
+                    return `
+                        <div class="p-3 rounded-2xl bg-cream-50/90 border border-cream-200/80">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="font-display font-bold text-xs text-slate-900 truncate">${entryB.exerciseName}</span>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${d1rm > 0 ? 'bg-emerald-100 text-emerald-800' : d1rm < 0 ? 'bg-rose-100 text-rose-700' : 'bg-slate-200 text-slate-700'}">
+                                    1RM ${d1rm > 0 ? '+' + d1rm : d1rm} kg
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                                <div class="bg-white p-1.5 rounded-xl border border-cream-200/70">
+                                    <span class="text-[9px] text-slate-400 block font-bold">CARGA MÁX</span>
+                                    <span class="font-bold text-slate-700">${maxKgA}k → <strong class="text-slate-900">${maxKgB}k</strong></span>
+                                    <span class="block text-[9px] font-extrabold ${dKg > 0 ? 'text-emerald-600' : dKg < 0 ? 'text-rose-600' : 'text-slate-400'}">${dKg > 0 ? '+' + dKg + ' kg' : dKg === 0 ? 'Igual' : dKg + ' kg'}</span>
+                                </div>
+                                <div class="bg-white p-1.5 rounded-xl border border-cream-200/70">
+                                    <span class="text-[9px] text-slate-400 block font-bold">REPS TOTALES</span>
+                                    <span class="font-bold text-slate-700">${repsA} → <strong class="text-slate-900">${repsB}</strong></span>
+                                    <span class="block text-[9px] font-extrabold ${dReps > 0 ? 'text-emerald-600' : dReps < 0 ? 'text-rose-600' : 'text-slate-400'}">${dReps > 0 ? '+' + dReps + ' reps' : dReps === 0 ? 'Igual' : dReps + ' reps'}</span>
+                                </div>
+                                <div class="bg-white p-1.5 rounded-xl border border-cream-200/70">
+                                    <span class="text-[9px] text-slate-400 block font-bold">1RM EST.</span>
+                                    <span class="font-bold text-slate-700">${e1rmA}k → <strong class="text-brand-800">${e1rmB}k</strong></span>
+                                    <span class="block text-[9px] font-extrabold ${d1rm > 0 ? 'text-emerald-600' : d1rm < 0 ? 'text-rose-600' : 'text-slate-400'}">${d1rm > 0 ? 'Progreso' : d1rm === 0 ? 'Estable' : 'Fatiga'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                comparisonBody = `
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Sesión Base (Antes)</label>
+                            <select onchange="updateSessionCompare('A', this.value)" class="w-full px-2.5 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs font-bold text-slate-800">
+                                ${dayLogs.map(l => `<option value="${l.id}" ${l.id === logA.id ? 'selected' : ''}>${l.date} (${l.totalTonnage} kg)</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Sesión Actual (Después)</label>
+                            <select onchange="updateSessionCompare('B', this.value)" class="w-full px-2.5 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs font-bold text-brand-800">
+                                ${dayLogs.map(l => `<option value="${l.id}" ${l.id === logB.id ? 'selected' : ''}>${l.date} (${l.totalTonnage} kg)</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-2xl mb-3 flex items-center justify-between ${isPositive ? 'bg-emerald-50 border border-emerald-200' : 'bg-amber-50 border border-amber-200'}">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider ${isPositive ? 'text-emerald-700' : 'text-amber-700'} block">Diferencia de Tonelaje Total</span>
+                            <span class="font-display font-extrabold text-base text-slate-900">${logA.totalTonnage.toLocaleString()} kg → ${logB.totalTonnage.toLocaleString()} kg</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-display font-extrabold text-sm ${isPositive ? 'text-emerald-700' : 'text-amber-700'} block">${isPositive ? '+' : ''}${diffTonnage.toLocaleString()} kg</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white ${isPositive ? 'text-emerald-700' : 'text-amber-700'}">${isPositive ? '+' : ''}${diffPct}%</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 max-h-80 overflow-y-auto pr-0.5">
+                        ${exerciseRows}
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-brand-200/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-xl bg-brand-800 text-white flex items-center justify-center">
+                                <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-slate-900">Comparativa de Sesiones</h3>
+                                <p class="text-[11px] text-slate-500">Compara cargas, reps y 1RM en el tiempo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-1 mb-3">
+                        ${['lunes', 'martes', 'jueves', 'viernes'].map(dk => {
+                            const d = client.plan[dk];
+                            const active = compDayKey === dk;
+                            return `
+                            <button type="button" onclick="selectCompareDay('${dk}')" class="py-1.5 px-1 rounded-xl text-[11px] border transition ${active ? 'bg-brand-800 text-white border-brand-800 font-bold' : 'bg-cream-50 text-slate-600 border-cream-200 font-medium'}">
+                                ${d.dayName}
+                            </button>`;
+                        }).join('')}
+                    </div>
+
+                    ${comparisonBody}
+                </div>
+            `;
+        }
+
+        function selectCompareDay(dayKey) {
+            const client = getActiveClient();
+            appState.compareDayKey = dayKey;
+            const dayLogs = (client.logs || []).filter(l => l.dayKey === dayKey);
+            appState.compareLogAId = dayLogs[0]?.id || '';
+            appState.compareLogBId = dayLogs[dayLogs.length - 1]?.id || '';
+            saveState();
+            renderCurrentTab();
+        }
+
+        function updateSessionCompare(slot, logId) {
+            if (slot === 'A') appState.compareLogAId = logId;
+            if (slot === 'B') appState.compareLogBId = logId;
+            saveState();
+            renderCurrentTab();
+        }
+
+        function initProgressChart(client) {
+            const ctx = document.getElementById('progressChart');
+            if (!ctx) return;
+            if (progressChartInstance) {
+                progressChartInstance.destroy();
+            }
+            const labels = client.logs.map(l => l.date.slice(5));
+            const data = client.logs.map(l => l.totalTonnage);
+
+            progressChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Tonelaje (kg)',
+                        data,
+                        borderColor: '#1E40AF',
+                        backgroundColor: 'rgba(30, 64, 175, 0.12)',
+                        borderWidth: 3,
+                        tension: 0.35,
+                        fill: true,
+                        pointBackgroundColor: '#1E40AF',
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+                        y: { grid: { color: '#F1EFEA' }, ticks: { font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 8. PESTAÑA 4: CALENDARIO (PESAS EN ENTRENO Y BATERÍA LLENA EN DESCANSO)
+        // =========================================================================
+        function renderCalendarioTab(client) {
+            const selectedDay = appState.selectedCalendarDay || 1;
+            const daysInMonth = 31;
+            const firstWeekdayOffset = 1; // Diciembre 2026 empieza en Martes
+
+            const scheduleMap = {
+                1: 'lunes',
+                2: 'martes',
+                4: 'jueves',
+                5: 'viernes'
+            };
+
+            const weekHeaders = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+            let calendarCells = '';
+
+            for (let i = 0; i < firstWeekdayOffset; i++) {
+                calendarCells += `<div class="h-14"></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const weekdayIdx = (d + firstWeekdayOffset - 1) % 7;
+                const workoutKey = scheduleMap[weekdayIdx + 1];
+                const isWorkout = Boolean(workoutKey);
+                const isSelected = d === selectedDay;
+                const emoji = isWorkout ? '🏋️' : '🔋';
+
+                calendarCells += `
+                    <button onclick="selectCalendarDay(${d})" 
+                            class="h-14 rounded-2xl flex flex-col items-center justify-center border transition-all relative ${
+                                isSelected 
+                                    ? 'bg-brand-800 text-white border-brand-800 shadow-md scale-[1.03]' 
+                                    : isWorkout 
+                                        ? 'bg-white border-brand-200/80 text-slate-800 hover:bg-brand-50' 
+                                        : 'bg-cream-50/90 border-cream-200/70 text-slate-600 hover:bg-white'
+                            }">
+                        <span class="text-[11px] font-bold leading-none mb-1">${d}</span>
+                        <span class="text-base leading-none">${emoji}</span>
+                    </button>
+                `;
+            }
+
+            const selWeekdayIdx = (selectedDay + firstWeekdayOffset - 1) % 7;
+            const selWorkoutKey = scheduleMap[selWeekdayIdx + 1];
+            const restMessages = [
+                'Descansa para recuperar fuerzas: el músculo crece y se repara mientras descansas.',
+                'Batería al 100%: aprovecha hoy para hidratarte bien, caminar suave y dormir 8 horas.',
+                'Recuperación activa: tu sistema nervioso agradece este respiro para rendir al máximo en la próxima sesión.'
+            ];
+
+            let detailCardHtml = '';
+            if (selWorkoutKey && client.plan[selWorkoutKey]) {
+                const session = client.plan[selWorkoutKey];
+                const totalSets = session.exercises.reduce((a, e) => a + e.sets.length, 0);
+                detailCardHtml = `
+                    <div class="bg-white rounded-[24px] p-5 shadow-soft border border-brand-200 animate-[fadeIn_0.2s_ease-out]">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-11 h-11 rounded-2xl bg-brand-50 text-2xl flex items-center justify-center">🏋️</span>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase text-brand-700">${selectedDay} de Diciembre · Día de Entreno</span>
+                                    <h3 class="font-display font-extrabold text-lg text-slate-900">${session.dayName}: ${session.title}</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs font-extrabold bg-brand-800 text-white px-3 py-1 rounded-full">${totalSets} series</span>
+                        </div>
+
+                        <div class="space-y-2 mb-4">
+                            ${session.exercises.map(ex => `
+                                <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-cream-50 border border-cream-200/70">
+                                    <div>
+                                        <span class="text-[10px] font-bold text-brand-700 uppercase block">${ex.muscle}</span>
+                                        <span class="font-bold text-slate-800">${ex.name}</span>
+                                    </div>
+                                    <span class="font-semibold text-slate-600 bg-white px-2.5 py-1 rounded-lg border border-cream-200">${ex.sets.length}× · ${ex.targetKg}kg</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="startTodayWorkout('${selWorkoutKey}')" class="w-full py-3 rounded-2xl bg-brand-800 text-white font-display font-bold text-xs shadow-md hover:bg-brand-700 transition">
+                            Ir a Registrar este Entrenamiento
+                        </button>
+                    </div>
+                `;
+            } else {
+                const msg = restMessages[selectedDay % restMessages.length];
+                detailCardHtml = `
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50/70 rounded-[24px] p-5 shadow-soft border border-emerald-200/80 animate-[fadeIn_0.2s_ease-out]">
+                        <div class="flex items-center gap-3 mb-2.5">
+                            <span class="w-12 h-12 rounded-2xl bg-white shadow-sm text-2xl flex items-center justify-center">🔋</span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-emerald-700">${selectedDay} de Diciembre · Descanso Programado</span>
+                                <h3 class="font-display font-extrabold text-lg text-slate-900">Descansa para recuperar fuerzas</h3>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed bg-white/80 p-3.5 rounded-2xl border border-emerald-100">
+                            ${msg}
+                        </p>
+                    </div>
+                `;
+            }
+
+            return `
+            <div class="tab-content space-y-4">
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h2 class="font-display font-extrabold text-lg text-slate-900">Diciembre 2026</h2>
+                            <p class="text-xs text-slate-500">Pulsa cualquier día para ver tu plan o descanso</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] font-semibold">
+                            <span class="bg-brand-50 text-brand-800 px-2 py-1 rounded-lg">🏋️ Entreno</span>
+                            <span class="bg-emerald-50 text-emerald-800 px-2 py-1 rounded-lg">🔋 Descanso</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-1.5 text-center mb-1.5">
+                        ${weekHeaders.map(w => `<span class="text-[11px] font-extrabold text-slate-400">${w}</span>`).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-1.5">
+                        ${calendarCells}
+                    </div>
+                </div>
+
+                ${detailCardHtml}
+            </div>
+            `;
+        }
+
+        function selectCalendarDay(dayNum) {
+            appState.selectedCalendarDay = dayNum;
+            saveState();
+            renderCurrentTab();
+        }
+
+        // =========================================================================
+        // 9. PESTAÑA 5: AJUSTES, PERFIL BIOMÉTRICO, LOGO APP Y GOOGLE SHEETS/FORMS
+        // =========================================================================
+        function calculateAge(birthDateStr) {
+            if (!birthDateStr) return null;
+            const birth = new Date(birthDateStr);
+            if (isNaN(birth.getTime())) return null;
+            const today = new Date();
+            let age = today.getFullYear() - birth.getFullYear();
+            const m = today.getMonth() - birth.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        function calculateBiometrics(client) {
+            const age = calculateAge(client.birthDate);
+            const h = parseFloat(client.height) || 0;
+            const w = parseFloat(client.weight) || 0;
+            const bmi = (h > 0 && w > 0) ? (w / Math.pow(h / 100, 2)).toFixed(1) : '--';
+            let bmr = '--';
+            if (h > 0 && w > 0 && age !== null) {
+                const base = (10 * w) + (6.25 * h) - (5 * age);
+                bmr = Math.round(client.sex === 'Mujer' ? base - 161 : base + 5) + ' kcal';
+            }
+            return { age, bmi, bmr };
+        }
+
+        function renderAjustesTab(client) {
+            const bio = calculateBiometrics(client);
+            const brandLogoSrc = getActiveBrandLogo();
+
+            return `
+            <div class="tab-content space-y-4">
+                <!-- TARJETA PERFIL CON BANNER Y AVATAR -->
+                <div class="bg-white rounded-[28px] overflow-hidden shadow-soft border border-cream-200">
+                    <div class="h-32 w-full bg-brand-900 relative">
+                        <img src="${client.banner}" onerror="this.src='https://placehold.co/800x300/1E3A8A/FFFFFF?text=STE-COACH'" 
+                             alt="Fondo perfil" class="w-full h-full object-cover opacity-90">
+                        <label class="absolute top-3 right-3 bg-black/50 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1.5 rounded-full cursor-pointer hover:bg-black/70 flex items-center gap-1.5">
+                            <i data-lucide="image" class="w-3.5 h-3.5"></i> Cambiar Fondo
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'banner')" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="px-5 pb-5 relative">
+                        <div class="flex items-end justify-between -mt-11 mb-3">
+                            <div class="relative">
+                                <img src="${client.avatar}" onerror="this.src='https://placehold.co/150x150/1E40AF/FFFFFF?text=AT'" 
+                                     alt="Foto perfil" class="w-20 h-20 rounded-[24px] object-cover border-4 border-white shadow-md bg-white">
+                                <label class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-brand-800 text-white flex items-center justify-center shadow-md cursor-pointer hover:bg-brand-700">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                    <input type="file" accept="image/*" onchange="handleImageUpload(event, 'avatar')" class="hidden">
+                                </label>
+                            </div>
+                            <button onclick="openNewClientModal()" class="bg-brand-50 text-brand-800 border border-brand-200 font-bold text-xs px-3.5 py-2 rounded-2xl hover:bg-brand-100 flex items-center gap-1.5">
+                                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Nuevo Cliente
+                            </button>
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-xl text-slate-900">${client.name}</h2>
+                        <p class="text-xs text-slate-500 font-medium">
+                            ${client.goal} · ${client.daysPerWeek} sesiones/semana
+                        </p>
+                    </div>
+                </div>
+
+                <!-- IDENTIDAD DE MARCA Y LOGO STE-COACH -->
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-full overflow-hidden bg-black border-2 border-red-600/50 shadow-md shrink-0 flex items-center justify-center">
+                            <img src="${brandLogoSrc}" alt="Logo STE-COACH" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-900">Logo Circular STE-COACH</h3>
+                            <p class="text-[11px] text-slate-500">Aplicado en cabecera, PWA e inicio</p>
+                        </div>
+                    </div>
+                    <label class="px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-800 font-bold text-xs cursor-pointer shrink-0">
+                        Cambiar Logo
+                        <input type="file" accept="image/*" onchange="handleBrandLogoUpload(event)" class="hidden">
+                    </label>
+                </div>
+
+                <!-- REVISIONES MENSUALES (GOOGLE FORMS) -->
+                <div class="bg-gradient-to-r from-brand-900 to-brand-700 rounded-[24px] p-5 text-white shadow-md">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-base">Revisión Mensual</h3>
+                            <p class="text-xs text-blue-200">Formulario oficial de seguimiento con tu entrenador</p>
+                        </div>
+                    </div>
+                    <a href="${client.googleFormsUrl || '#'}" target="_blank" rel="noopener noreferrer"
+                       class="mt-2 w-full py-3 rounded-2xl bg-white text-brand-900 font-display font-bold text-xs shadow-sm hover:bg-blue-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="external-link" class="w-4 h-4"></i> Rellenar Revisión Mensual (Google Forms)
+                    </a>
+                </div>
+
+                <!-- FORMULARIO DE DATOS DEL ATLETA, CONTACTO, BIOMETRÍA Y GOOGLE SHEETS -->
+                <form onsubmit="saveProfileSettings(event)" class="bg-white rounded-[24px] p-5 shadow-soft border border-cream-200 space-y-3.5">
+                    <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
+                        <i data-lucide="user-cog" class="w-4 h-4 text-brand-700"></i> Datos Personales y Biometría
+                    </h3>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nombre Completo</label>
+                        <input type="text" id="set-name" value="${client.name}" required
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:border-brand-600">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Correo Electrónico</label>
+                            <input type="email" id="set-email" value="${client.email || ''}" placeholder="correo@ejemplo.com"
+                                   class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Teléfono</label>
+                            <input type="tel" id="set-phone" value="${client.phone || ''}" placeholder="+34 600 000 000"
+                                   class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha de Nacimiento ${bio.age !== null ? `<span class="text-brand-700 font-bold">(${bio.age} años)</span>` : ''}</label>
+                            <input type="date" id="set-birthdate" value="${client.birthDate || '2001-05-14'}"
+                                   class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs font-semibold focus:outline-none focus:border-brand-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Sexo</label>
+                            <select id="set-sex" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs font-semibold focus:outline-none focus:border-brand-600">
+                                <option value="Hombre" ${client.sex === 'Hombre' ? 'selected' : ''}>Hombre</option>
+                                <option value="Mujer" ${client.sex === 'Mujer' ? 'selected' : ''}>Mujer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Altura (cm)</label>
+                            <input type="number" id="set-height" value="${client.height || 178}" min="120" max="230"
+                                   class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs font-bold text-center focus:outline-none focus:border-brand-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Peso Corporal (kg)</label>
+                            <input type="number" step="0.1" id="set-weight" value="${client.weight || 79.5}" min="35" max="220"
+                                   class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs font-bold text-center focus:outline-none focus:border-brand-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Actividad Diaria (NEAT)</label>
+                        <select id="set-activity" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                            <option value="Sedentario (Oficina)" ${client.activityLevel === 'Sedentario (Oficina)' ? 'selected' : ''}>Sedentario (Trabajo de oficina)</option>
+                            <option value="Moderado (2-3 días/sem)" ${client.activityLevel === 'Moderado (2-3 días/sem)' ? 'selected' : ''}>Moderado (2-3 días/sem)</option>
+                            <option value="Activo (4-5 días/sem)" ${client.activityLevel === 'Activo (4-5 días/sem)' ? 'selected' : ''}>Activo (4-5 días/sem)</option>
+                            <option value="Muy Activo (Trabajo físico)" ${client.activityLevel === 'Muy Activo (Trabajo físico)' ? 'selected' : ''}>Muy Activo (Trabajo físico / Doble sesión)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Objetivo</label>
+                            <input type="text" id="set-goal" value="${client.goal}"
+                                   class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Días / Semana</label>
+                            <select id="set-days" class="w-full px-3 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                                <option value="3" ${client.daysPerWeek == 3 ? 'selected' : ''}>3 días</option>
+                                <option value="4" ${client.daysPerWeek == 4 ? 'selected' : ''}>4 días</option>
+                                <option value="5" ${client.daysPerWeek == 5 ? 'selected' : ''}>5 días</option>
+                                <option value="6" ${client.daysPerWeek == 6 ? 'selected' : ''}>6 días</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Observaciones / Lesiones</label>
+                        <textarea id="set-notes" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">${client.notes || ''}</textarea>
+                    </div>
+
+                    <div class="pt-2 border-t border-cream-200">
+                        <label class="block text-xs font-bold text-brand-800 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="link" class="w-3.5 h-3.5"></i> Link Google Forms (Revisión Mensual)
+                        </label>
+                        <input type="url" id="set-forms" value="${client.googleFormsUrl || ''}" placeholder="https://docs.google.com/forms/..."
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-800 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="table" class="w-3.5 h-3.5"></i> Vincular con Google Sheets (URL Hoja)
+                        </label>
+                        <input type="url" id="set-sheets" value="${client.googleSheetsUrl || ''}" placeholder="https://docs.google.com/spreadsheets/d/..."
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-xs focus:outline-none focus:border-brand-600">
+                    </div>
+
+                    <div class="flex gap-2 pt-1">
+                        <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-800 text-white font-display font-bold text-xs shadow-md hover:bg-brand-700 transition">
+                            Guardar Perfil y Vínculos
+                        </button>
+                        <button type="button" onclick="exportToSheetsClipboard()" class="px-3.5 py-3 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs hover:bg-emerald-100 flex items-center gap-1" title="Copiar datos para pegar en Google Sheets">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Exportar Sheets
+                        </button>
+                    </div>
+                </form>
+
+                <!-- DESCARGAR APP EN EL TELÉFONO Y ENVIAR A CLIENTES -->
+                <div class="bg-white rounded-[24px] p-5 shadow-soft border border-brand-200/80 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-full overflow-hidden bg-black border border-red-600/40 flex items-center justify-center">
+                                <img src="${brandLogoSrc}" alt="STE-COACH" class="w-full h-full object-cover rounded-full">
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-slate-900">App Móvil STE-COACH</h3>
+                                <p class="text-[11px] text-slate-500">Descarga directa en iOS y Android</p>
+                            </div>
+                        </div>
+                        <button onclick="triggerPwaInstall()" class="bg-brand-800 text-white font-display font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm hover:bg-brand-700">
+                            Instalar App
+                        </button>
+                    </div>
+                    <button onclick="copyShareMessage()" class="w-full py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="send" class="w-3.5 h-3.5 text-brand-800"></i> Copiar enlace e instrucciones para WhatsApp
+                    </button>
+                </div>
+
+                <!-- COPIA DE SEGURIDAD TOTAL (JSON EXPORTAR / IMPORTAR) -->
+                <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200 space-y-2.5">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="database" class="w-4 h-4 text-brand-800"></i>
+                        <h3 class="font-display font-bold text-xs text-slate-900">Copia de Seguridad de Clientes y Rutinas</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="exportFullBackupJSON()" class="py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar Datos
+                        </button>
+                        <label class="py-2.5 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Restaurar Copia
+                            <input type="file" accept=".json" onchange="importFullBackupJSON(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function handleBrandLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appState.appLogo = e.target.result;
+                saveState();
+                updateHeader();
+                setupDynamicPWA();
+                renderCurrentTab();
+                showToast('Logo circular STE-COACH actualizado');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageUpload(event, field) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const client = getActiveClient();
+                client[field] = e.target.result;
+                saveState();
+                updateHeader();
+                renderCurrentTab();
+                showToast(field === 'avatar' ? 'Foto de perfil actualizada' : 'Fondo de perfil actualizado');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProfileSettings(e) {
+            e.preventDefault();
+            const client = getActiveClient();
+            client.name = document.getElementById('set-name').value.trim();
+            client.email = document.getElementById('set-email').value.trim();
+            client.phone = document.getElementById('set-phone').value.trim();
+            client.birthDate = document.getElementById('set-birthdate').value;
+            client.sex = document.getElementById('set-sex').value;
+            client.height = parseFloat(document.getElementById('set-height').value) || 178;
+            client.weight = parseFloat(document.getElementById('set-weight').value) || 79.5;
+            client.activityLevel = document.getElementById('set-activity').value;
+            client.goal = document.getElementById('set-goal').value.trim();
+            client.daysPerWeek = parseInt(document.getElementById('set-days').value) || 4;
+            client.notes = document.getElementById('set-notes').value.trim();
+            client.googleFormsUrl = document.getElementById('set-forms').value.trim();
+            client.googleSheetsUrl = document.getElementById('set-sheets').value.trim();
+
+            saveState();
+            updateHeader();
+            renderCurrentTab();
+            showToast('Perfil, biometría y enlaces guardados');
+        }
+
+        function exportToSheetsClipboard() {
+            const client = getActiveClient();
+            let tsv = `Cliente\tFecha\tSesión\tEjercicio\tGrupo\tSerie\tKG\tReps\tRIR\n`;
+            client.logs.forEach(log => {
+                log.entries.forEach(ent => {
+                    ent.sets.forEach(s => {
+                        tsv += `${client.name}\t${log.date}\t${log.dayTitle}\t${ent.exerciseName}\t${ent.muscle}\t${s.setNum}\t${s.actualKg}\t${s.actualReps}\t${s.actualRir}\n`;
+                    });
+                });
+            });
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = tsv;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            showToast('Datos copiados en formato tabla para pegar en Google Sheets', 'success');
+        }
+
+        function exportFullBackupJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute("href", dataStr);
+            a.setAttribute("download", `STE-COACH_Backup_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('Copia de seguridad descargada en tu dispositivo');
+        }
+
+        function importFullBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && imported.clients) {
+                        appState = imported;
+                        saveState();
+                        updateHeader();
+                        renderCurrentTab();
+                        showToast('Copia de seguridad restaurada correctamente');
+                    } else {
+                        showToast('Archivo de respaldo no válido', 'warning');
+                    }
+                } catch (err) {
+                    showToast('Error al leer el archivo JSON', 'warning');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // =========================================================================
+        // 10. GESTIÓN DE NUEVOS CLIENTES
+        // =========================================================================
+        function openNewClientModal() {
+            document.getElementById('modal-new-client').classList.remove('hidden');
+            document.getElementById('modal-new-client').classList.add('flex');
+        }
+
+        function closeNewClientModal() {
+            document.getElementById('modal-new-client').classList.add('hidden');
+            document.getElementById('modal-new-client').classList.remove('flex');
+        }
+
+        function createNewClient(e) {
+            e.preventDefault();
+            const name = document.getElementById('nc-name').value.trim();
+            const email = document.getElementById('nc-email').value.trim();
+            const phone = document.getElementById('nc-phone').value.trim();
+            const goal = document.getElementById('nc-goal').value;
+            const days = parseInt(document.getElementById('nc-days').value) || 4;
+            const template = document.getElementById('nc-template').value;
+            const notes = document.getElementById('nc-notes').value.trim();
+
+            const basePlan = template === 'samuel' 
+                ? JSON.parse(JSON.stringify(SAMUEL_PLAN))
+                : {
+                    lunes: { id: 'lunes', dayName: 'Lunes', title: 'Sesión A', focusTag: 'Base', emoji: '🏋️', exercises: [] },
+                    martes: { id: 'martes', dayName: 'Martes', title: 'Sesión B', focusTag: 'Base', emoji: '🏋️', exercises: [] },
+                    jueves: { id: 'jueves', dayName: 'Jueves', title: 'Sesión C', focusTag: 'Foco', emoji: '🏋️', exercises: [] },
+                    viernes: { id: 'viernes', dayName: 'Viernes', title: 'Sesión D', focusTag: 'Foco', emoji: '🏋️', exercises: [] }
+                };
+
+            const newId = 'client-' + Date.now();
+            appState.clients.push({
+                id: newId,
+                name,
+                email,
+                phone,
+                goal,
+                daysPerWeek: days,
+                birthDate: '1998-01-01',
+                sex: 'Hombre',
+                height: 175,
+                weight: 75,
+                activityLevel: 'Activo (4-5 días/sem)',
+                avatar: `https://placehold.co/150x150/1E40AF/FFFFFF?text=${encodeURIComponent(name.slice(0,2).toUpperCase())}`,
+                banner: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
+                notes,
+                googleFormsUrl: 'https://docs.google.com/forms/',
+                googleSheetsUrl: '',
+                readiness: {
+                    date: new Date().toISOString().split('T')[0],
+                    sleep: 8,
+                    energy: 8,
+                    soreness: 4,
+                    stress: 3
+                },
+                reminders: [
+                    { id: Date.now(), text: 'Bienvenido a STE-COACH. Registra tus primeras series para activar el análisis IA.', pinned: true }
+                ],
+                plan: basePlan,
+                logs: []
+            });
+
+            appState.activeClientId = newId;
+            saveState();
+            closeNewClientModal();
+            updateHeader();
+            renderCurrentTab();
+            showToast(`Cliente ${name} registrado correctamente`);
+        }
+
+        // =========================================================================
+        // 11. RENDERIZADO PRINCIPAL E INICIALIZACIÓN
+        // =========================================================================
+        function renderCurrentTab() {
+            const client = getActiveClient();
+            const container = document.getElementById('main-content');
+            const tab = appState.activeTab || 'hoy';
+
+            if (tab === 'hoy') {
+                container.innerHTML = renderHoyTab(client);
+            } else if (tab === 'rutina') {
+                container.innerHTML = renderRutinaTab(client);
+            } else if (tab === 'registro') {
+                container.innerHTML = renderRegistroTab(client);
+                setTimeout(() => initProgressChart(client), 30);
+            } else if (tab === 'calendario') {
+                container.innerHTML = renderCalendarioTab(client);
+            } else if (tab === 'ajustes') {
+                container.innerHTML = renderAjustesTab(client);
+            }
+
+            lucide.createIcons();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupDynamicPWA();
+            updateHeader();
+            updateNavButtons();
+            renderCurrentTab();
+        });
+    </script>
+</body>
+</html>
