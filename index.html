@@ -75,7 +75,6 @@
             padding-top: env(safe-area-inset-top);
         }
 
-        /* Contenedor simulador móvil en desktop, pantalla completa en móvil */
         .app-shell {
             background-color: #F5F3EE;
             min-height: 100vh;
@@ -150,20 +149,22 @@
                                 <img id="app-brand-logo-header" src="" alt="Logo STE-COACH" class="w-full h-full object-cover rounded-full">
                             </div>
                             <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-800 bg-brand-100/90 px-2 py-0.5 rounded-full">STE-COACH</span>
+                            <span id="role-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white">Admin</span>
                             <span id="sheets-sync-badge" class="hidden text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Sheets
                             </span>
                         </div>
-                        <div class="relative mt-0.5 flex items-center">
+                        <div id="admin-client-selector-wrap" class="relative mt-0.5 flex items-center">
                             <select id="client-selector" onchange="switchClient(this.value)" 
                                     class="appearance-none bg-transparent font-display font-bold text-slate-900 text-base pr-6 truncate focus:outline-none cursor-pointer">
                             </select>
                             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 pointer-events-none -ml-5"></i>
                         </div>
+                        <p id="athlete-static-name" class="hidden font-display font-bold text-slate-900 text-base truncate mt-0.5"></p>
                     </div>
                 </div>
 
-                <!-- Botones rápidos: Temporizador + Calculadora Discos + Instalar App + Nuevo Cliente -->
+                <!-- Botones rápidos -->
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button onclick="toggleRestTimerDrawer()" title="Temporizador de descanso"
                             class="w-9 h-9 rounded-2xl bg-brand-50 border border-brand-200 text-brand-800 flex items-center justify-center hover:bg-brand-100 active:scale-95 transition relative">
@@ -178,9 +179,13 @@
                             class="w-9 h-9 rounded-2xl bg-brand-800 text-white shadow-card flex items-center justify-center hover:bg-brand-700 active:scale-95 transition">
                         <i data-lucide="download" class="w-4 h-4"></i>
                     </button>
-                    <button onclick="openNewClientModal()" title="Registrar nuevo cliente"
+                    <button id="btn-admin-new-client" onclick="openNewClientModal()" title="Registrar nuevo cliente"
                             class="w-9 h-9 rounded-2xl bg-white border border-cream-200 shadow-card flex items-center justify-center text-brand-800 hover:bg-brand-50 active:scale-95 transition">
                         <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    </button>
+                    <button id="btn-admin-lock" onclick="openAdminPinModal()" title="Acceso Administrador / Cambiar Modo"
+                            class="w-9 h-9 rounded-2xl bg-white border border-cream-200 shadow-card flex items-center justify-center text-slate-700 hover:bg-cream-50 active:scale-95 transition">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
@@ -217,7 +222,7 @@
             </div>
         </div>
 
-        <!-- BANNER FLOTANTE DE INSTALACIÓN EN TELÉFONO (SE OCULTA SI YA ESTÁ INSTALADA) -->
+        <!-- BANNER FLOTANTE DE INSTALACIÓN EN TELÉFONO -->
         <div id="pwa-install-banner" class="mx-4 mt-3 bg-gradient-to-r from-brand-900 to-brand-700 text-white p-3 rounded-2xl shadow-md flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-full overflow-hidden bg-black border border-white/25 flex items-center justify-center shrink-0">
@@ -296,7 +301,6 @@
             </div>
 
             <div class="space-y-3 text-xs">
-                <!-- Instrucciones iPhone -->
                 <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
                     <div class="flex items-center gap-2 font-display font-bold text-slate-900 mb-1.5">
                         <span class="text-base">🍎</span> En iPhone (Safari)
@@ -308,7 +312,6 @@
                     </ol>
                 </div>
 
-                <!-- Instrucciones Android -->
                 <div class="p-3.5 rounded-2xl bg-brand-50/70 border border-brand-200/70">
                     <div class="flex items-center gap-2 font-display font-bold text-brand-900 mb-1.5">
                         <span class="text-base">🤖</span> En Android (Chrome)
@@ -323,7 +326,7 @@
 
             <div class="mt-4 pt-3 border-t border-cream-200 flex gap-2">
                 <button onclick="copyShareMessage()" class="flex-1 py-3 rounded-2xl bg-emerald-700 text-white font-display font-bold text-xs shadow-sm hover:bg-emerald-600 flex items-center justify-center gap-1.5">
-                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Copiar Mensaje para Cliente
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Copiar Enlace Cliente
                 </button>
                 <button onclick="closeInstallModal()" class="px-4 py-3 rounded-2xl bg-cream-100 text-slate-700 font-semibold text-xs">
                     Cerrar
@@ -473,6 +476,51 @@
         </div>
     </div>
 
+    <!-- MODAL: VER TODOS LOS AJUSTES DEL ENTRENADOR IA -->
+    <div id="modal-ai-full" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[28px] w-full max-w-[430px] p-6 shadow-2xl border border-cream-200 max-h-[85vh] flex flex-col animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between mb-3 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-2xl bg-brand-800 text-white flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-slate-900">Informe Completo Entrenador IA</h3>
+                        <p class="text-[11px] text-slate-500">Todos los ajustes detectados en tu última sesión</p>
+                    </div>
+                </div>
+                <button onclick="closeFullAIModal()" class="w-8 h-8 rounded-full bg-cream-100 flex items-center justify-center text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="modal-ai-full-body" class="overflow-y-auto space-y-2.5 pr-1 text-xs"></div>
+            <button onclick="closeFullAIModal()" class="mt-4 w-full py-3 rounded-2xl bg-brand-800 text-white font-display font-bold text-xs shrink-0">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: ACCESO ADMINISTRADOR CON PIN -->
+    <div id="modal-admin-pin" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[28px] w-full max-w-[380px] p-6 shadow-2xl border border-cream-200 animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-slate-900">Modo Administrador</h3>
+                        <p class="text-[11px] text-slate-500">Gestiona clientes y enlaces personalizados</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminPinModal()" class="w-8 h-8 rounded-full bg-cream-100 flex items-center justify-center text-slate-500">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="admin-pin-body"></div>
+        </div>
+    </div>
+
     <!-- MODAL: CALCULADORA DE DISCOS POR LADO (BARRA OLÍMPICA) -->
     <div id="modal-plate-calc" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-[28px] w-full max-w-[390px] p-6 shadow-2xl border border-cream-200 animate-[fadeIn_0.2s_ease-out]">
@@ -508,16 +556,11 @@
                 </div>
             </div>
 
-            <div id="plate-calc-result" class="p-4 rounded-2xl bg-brand-50/80 border border-brand-200 text-center">
-                <!-- Calculado por JS -->
-            </div>
+            <div id="plate-calc-result" class="p-4 rounded-2xl bg-brand-50/80 border border-brand-200 text-center"></div>
         </div>
     </div>
 
     <script>
-        // =========================================================================
-        // 0. LOGO CIRCULAR NEGRO STE-COACH (SIN FONDO BLANCO) + MOTOR PWA DINÁMICO
-        // =========================================================================
         const DEFAULT_STE_LOGO_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%231c1917'/%3E%3Cstop offset='100%25' stop-color='%23050505'/%3E%3C/radialGradient%3E%3ClinearGradient id='sh' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ef4444'/%3E%3Cstop offset='50%25' stop-color='%23991b1b'/%3E%3Cstop offset='100%25' stop-color='%23f3f4f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='256' cy='256' r='255' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='236' fill='none' stroke='%23dc2626' stroke-width='3' stroke-dasharray='150 40 70 30'/%3E%3Ccircle cx='256' cy='256' r='205' fill='none' stroke='%23ffffff' stroke-width='2' stroke-opacity='0.65' stroke-dasharray='95 110'/%3E%3Ccircle cx='256' cy='256' r='178' fill='none' stroke='%23ef4444' stroke-width='2' stroke-opacity='0.75' stroke-dasharray='45 65'/%3E%3Cpath d='M162 152 L256 122 L350 152 L336 286 L256 346 L176 286 Z' fill='%230f0f0f' stroke='url(%23sh)' stroke-width='11'/%3E%3Cpath d='M182 175 L215 190 L215 225 M330 175 L297 190 L297 225' stroke='%23ef4444' stroke-width='3' fill='none'/%3E%3Ccircle cx='256' cy='166' r='25' fill='%23e5e7eb'/%3E%3Cpath d='M237 162 Q256 148 275 162 Q277 183 256 190 Q235 183 237 162 Z' fill='%2318181b'/%3E%3Ccircle cx='248' cy='165' r='3.5' fill='%23ef4444'/%3E%3Ccircle cx='264' cy='165' r='3.5' fill='%23ef4444'/%3E%3Cpath d='M192 224 Q218 188 256 194 Q294 188 320 224 L328 276 L300 276 L290 234 L280 280 L232 280 L222 234 L212 276 L184 276 Z' fill='%23f9fafb'/%3E%3Cpath d='M192 224 Q218 188 256 194 L256 280 L232 280 L222 234 L212 276 L184 276 Z' fill='%23ef4444' fill-opacity='0.82'/%3E%3Cpath d='M114 278 Q256 266 398 278' stroke='%23e5e7eb' stroke-width='11' stroke-linecap='round' fill='none'/%3E%3Crect x='110' y='240' width='17' height='76' rx='5' fill='%23dc2626'/%3E%3Crect x='130' y='247' width='15' height='62' rx='4' fill='%23991b1b'/%3E%3Crect x='385' y='240' width='17' height='76' rx='5' fill='%23dc2626'/%3E%3Crect x='367' y='247' width='15' height='62' rx='4' fill='%23991b1b'/%3E%3Cpath d='M172 384 Q230 356 288 380 T354 368' stroke='%23ef4444' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M188 398 Q256 376 334 396' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E";
 
         let deferredInstallPrompt = null;
@@ -610,20 +653,102 @@
 
         function copyShareMessage() {
             const client = getActiveClient();
-            const url = window.location.href;
-            const msg = `¡Hola ${client.name.split(' ')[0]}! 💪 Aquí tienes tu App STE-COACH personalizada:\n\n🔗 ${url}\n\n📲 Para instalarla en tu teléfono:\n• En iPhone (Safari): Pulsa Compartir ⬆️ y "Añadir a pantalla de inicio".\n• En Android (Chrome): Pulsa los 3 puntos ⋮ arriba a la derecha y "Instalar aplicación".`;
+            const url = generateClientMagicLink(client);
+            const msg = `¡Hola ${client.name.split(' ')[0]}! 💪 Aquí tienes tu App STE-COACH personalizada con tu planificación cargada:\n\n🔗 ${url}\n\n📲 Para instalarla en tu teléfono:\n• En iPhone (Safari): Pulsa Compartir ⬆️ y "Añadir a pantalla de inicio".\n• En Android (Chrome): Pulsa los 3 puntos ⋮ arriba a la derecha y "Instalar aplicación".`;
             const temp = document.createElement('textarea');
             temp.value = msg;
             document.body.appendChild(temp);
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            showToast('Mensaje STE-COACH con enlace e instrucciones copiado', 'success');
+            showToast(`Enlace único de ${client.name.split(' ')[0]} e instrucciones copiados`, 'success');
         }
 
-        // =========================================================================
-        // 0B. TEMPORIZADOR DE DESCANSO INTELIGENTE + SONIDO WEB AUDIO + CALC DISCOS
-        // =========================================================================
+        function generateClientMagicLink(client) {
+            try {
+                const payload = {
+                    id: client.id,
+                    name: client.name,
+                    email: client.email || '',
+                    phone: client.phone || '',
+                    goal: client.goal,
+                    daysPerWeek: client.daysPerWeek,
+                    birthDate: client.birthDate,
+                    sex: client.sex,
+                    height: client.height,
+                    weight: client.weight,
+                    activityLevel: client.activityLevel,
+                    notes: client.notes,
+                    googleFormsUrl: client.googleFormsUrl,
+                    googleSheetsUrl: client.googleSheetsUrl,
+                    reminders: client.reminders,
+                    plan: client.plan
+                };
+                const jsonStr = JSON.stringify(payload);
+                const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+                const baseUrl = window.location.origin + window.location.pathname;
+                return `${baseUrl}?atleta=${encodeURIComponent(encoded)}`;
+            } catch (e) {
+                return window.location.href;
+            }
+        }
+
+        function checkIncomingAthleteLink() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const atletaParam = params.get('atleta');
+                if (!atletaParam) return;
+
+                const decoded = decodeURIComponent(escape(atob(atletaParam)));
+                const athleteData = JSON.parse(decoded);
+                if (!athleteData || !athleteData.name) return;
+
+                appState.userRole = 'athlete';
+                const existingIdx = appState.clients.findIndex(c => c.id === athleteData.id || c.name === athleteData.name);
+
+                if (existingIdx >= 0) {
+                    appState.clients[existingIdx] = {
+                        ...appState.clients[existingIdx],
+                        plan: athleteData.plan || appState.clients[existingIdx].plan,
+                        goal: athleteData.goal || appState.clients[existingIdx].goal,
+                        daysPerWeek: athleteData.daysPerWeek || appState.clients[existingIdx].daysPerWeek,
+                        notes: athleteData.notes ?? appState.clients[existingIdx].notes,
+                        googleFormsUrl: athleteData.googleFormsUrl || appState.clients[existingIdx].googleFormsUrl,
+                        googleSheetsUrl: athleteData.googleSheetsUrl || appState.clients[existingIdx].googleSheetsUrl,
+                        reminders: athleteData.reminders || appState.clients[existingIdx].reminders
+                    };
+                    appState.activeClientId = appState.clients[existingIdx].id;
+                } else {
+                    const newClientObj = {
+                        id: athleteData.id || ('client-' + Date.now()),
+                        name: athleteData.name,
+                        email: athleteData.email || '',
+                        phone: athleteData.phone || '',
+                        goal: athleteData.goal || 'Hipertrofia & Fuerza',
+                        daysPerWeek: athleteData.daysPerWeek || 4,
+                        birthDate: athleteData.birthDate || '1998-01-01',
+                        sex: athleteData.sex || 'Hombre',
+                        height: athleteData.height || 175,
+                        weight: athleteData.weight || 75,
+                        activityLevel: athleteData.activityLevel || 'Activo (4-5 días/sem)',
+                        avatar: `https://placehold.co/150x150/1E40AF/FFFFFF?text=${encodeURIComponent(athleteData.name.slice(0,2).toUpperCase())}`,
+                        banner: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
+                        notes: athleteData.notes || '',
+                        googleFormsUrl: athleteData.googleFormsUrl || 'https://docs.google.com/forms/',
+                        googleSheetsUrl: athleteData.googleSheetsUrl || '',
+                        readiness: { date: new Date().toISOString().split('T')[0], sleep: 8, energy: 8, soreness: 4, stress: 3 },
+                        reminders: athleteData.reminders || [],
+                        completedDates: [],
+                        plan: athleteData.plan || JSON.parse(JSON.stringify(SAMUEL_PLAN)),
+                        logs: []
+                    };
+                    appState.clients.push(newClientObj);
+                    appState.activeClientId = newClientObj.id;
+                }
+                saveState();
+            } catch (e) {}
+        }
+
         let restTimerInterval = null;
         let restSecondsRemaining = 90;
         let restTimerPaused = false;
@@ -758,9 +883,6 @@
             `;
         }
 
-        // =========================================================================
-        // 1. ESTRUCTURA DE DATOS REAL DE SAMUEL TORREJÓN EXPÓSITO (EXTRAÍDA DEL PDF)
-        // =========================================================================
         const SAMUEL_PLAN = {
             lunes: {
                 id: 'lunes',
@@ -1129,17 +1251,16 @@
             }
         };
 
-        // =========================================================================
-        // 2. ESTADO GLOBAL Y PERSISTENCIA EN LOCALSTORAGE
-        // =========================================================================
         const STORAGE_KEY = 'coachpro_app_state_v1';
 
         const DEFAULT_STATE = {
+            userRole: 'admin',
+            adminPin: '1234',
             activeClientId: 'samuel-01',
             activeTab: 'hoy',
             selectedRoutineDay: 'lunes',
             selectedRegisterDay: 'lunes',
-            selectedCalendarDay: 1,
+            selectedCalendarDateStr: '2026-12-01',
             appLogo: '',
             compareDayKey: 'lunes',
             compareLogAId: 'log-init-prev',
@@ -1174,6 +1295,7 @@
                         { id: 2, text: 'Respetar RIR 2 en las primeras 2 series de Press Inclinado', pinned: true },
                         { id: 3, text: 'Subir +2.5 kg en Peck Deck si superas 12 reps limpias', pinned: false }
                     ],
+                    completedDates: [],
                     plan: JSON.parse(JSON.stringify(SAMUEL_PLAN)),
                     logs: [
                         {
@@ -1230,52 +1352,39 @@
                         },
                         {
                             id: 'log-init-1',
-                            date: '2026-11-30',
-                            dayKey: 'lunes',
-                            dayTitle: 'Lunes · Upper',
-                            totalSets: 24,
-                            totalTonnage: 7420,
+                            date: '2026-11-28',
+                            dayKey: 'viernes',
+                            dayTitle: 'Viernes · Espalda / Bíceps',
+                            totalSets: 25,
+                            totalTonnage: 6850,
                             entries: [
                                 {
-                                    exerciseName: 'Elevaciones laterales mancuerna',
-                                    muscle: 'HOMBRO',
-                                    targetKg: 14,
-                                    sets: [
-                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 1', actualKg: 14, actualReps: 5, actualRir: 'RIR 0' },
-                                        { setNum: 2, targetReps: '8-10', targetRir: 'RIR 0', actualKg: 14, actualReps: 8, actualRir: 'RIR 0' },
-                                        { setNum: 3, targetReps: '10-12', targetRir: 'FALLO', actualKg: 12, actualReps: 11, actualRir: 'FALLO' }
-                                    ]
-                                },
-                                {
-                                    exerciseName: 'Press pecho inclinado mancuerna',
-                                    muscle: 'PECHO',
-                                    targetKg: 32,
-                                    sets: [
-                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 2', actualKg: 32, actualReps: 7, actualRir: 'RIR 0' },
-                                        { setNum: 2, targetReps: '8-9', targetRir: 'RIR 2', actualKg: 32, actualReps: 8, actualRir: 'RIR 1' },
-                                        { setNum: 3, targetReps: '10-11', targetRir: 'RIR 1', actualKg: 32, actualReps: 10, actualRir: 'RIR 1' },
-                                        { setNum: 4, targetReps: '11-12', targetRir: 'RIR 1', actualKg: 32, actualReps: 11, actualRir: 'RIR 1' }
-                                    ]
-                                },
-                                {
-                                    exerciseName: 'Remo Gironda unilateral',
+                                    exerciseName: 'Remo en T',
                                     muscle: 'ESPALDA',
-                                    targetKg: 35,
+                                    targetKg: 50,
                                     sets: [
-                                        { setNum: 1, targetReps: '8-9', targetRir: 'RIR 1', actualKg: 35, actualReps: 9, actualRir: 'RIR 1' },
-                                        { setNum: 2, targetReps: '10-11', targetRir: 'RIR 1', actualKg: 35, actualReps: 11, actualRir: 'RIR 1' },
-                                        { setNum: 3, targetReps: '11-12', targetRir: 'RIR 0', actualKg: 35, actualReps: 12, actualRir: 'RIR 0' }
+                                        { setNum: 1, targetReps: '6-8', targetRir: 'RIR 2', actualKg: 50, actualReps: 6, actualRir: 'RIR 0' },
+                                        { setNum: 2, targetReps: '10-12', targetRir: 'RIR 1', actualKg: 47.5, actualReps: 9, actualRir: 'RIR 0' }
                                     ]
                                 },
                                 {
-                                    exerciseName: 'Peck Deck',
-                                    muscle: 'PECHO',
-                                    targetKg: 65,
+                                    exerciseName: 'Remo Gironda',
+                                    muscle: 'ESPALDA',
+                                    targetKg: 60,
                                     sets: [
-                                        { setNum: 1, targetReps: '6-7', targetRir: 'RIR 0', actualKg: 65, actualReps: 9, actualRir: 'RIR 0' },
-                                        { setNum: 2, targetReps: '8-9', targetRir: 'RIR 0', actualKg: 65, actualReps: 11, actualRir: 'RIR 0' },
-                                        { setNum: 3, targetReps: '10-11', targetRir: 'RIR 0', actualKg: 65, actualReps: 12, actualRir: 'RIR 0' },
-                                        { setNum: 4, targetReps: '11-12', targetRir: 'RIR 0', actualKg: 65, actualReps: 14, actualRir: 'RIR 0' }
+                                        { setNum: 1, targetReps: '6-8', targetRir: 'RIR 1', actualKg: 60, actualReps: 8, actualRir: 'RIR 1' },
+                                        { setNum: 2, targetReps: '8-10', targetRir: 'RIR 1', actualKg: 60, actualReps: 11, actualRir: 'RIR 1' },
+                                        { setNum: 3, targetReps: '10-12', targetRir: 'RIR 0', actualKg: 57.5, actualReps: 10, actualRir: 'RIR 0' }
+                                    ]
+                                },
+                                {
+                                    exerciseName: 'Curl bilateral mancuerna',
+                                    muscle: 'BÍCEPS',
+                                    targetKg: 16,
+                                    sets: [
+                                        { setNum: 1, targetReps: '6-8', targetRir: 'RIR 0', actualKg: 16, actualReps: 6, actualRir: 'RIR 0' },
+                                        { setNum: 2, targetReps: '9-10', targetRir: 'RIR 0', actualKg: 16, actualReps: 8, actualRir: 'RIR 0' },
+                                        { setNum: 3, targetReps: '11-12', targetRir: 'RIR 0', actualKg: 14, actualReps: 13, actualRir: 'RIR 0' }
                                     ]
                                 }
                             ]
@@ -1309,9 +1418,6 @@
             return appState.clients.find(c => c.id === appState.activeClientId) || appState.clients[0];
         }
 
-        // =========================================================================
-        // 3. UTILIDADES UI (TOASTS, HEADER, NAVEGACIÓN)
-        // =========================================================================
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -1333,6 +1439,37 @@
 
         function updateHeader() {
             const client = getActiveClient();
+            const isAdmin = (appState.userRole || 'admin') === 'admin';
+
+            const selectorWrap = document.getElementById('admin-client-selector-wrap');
+            const staticNameEl = document.getElementById('athlete-static-name');
+            const roleBadge = document.getElementById('role-badge');
+            const btnNewClient = document.getElementById('btn-admin-new-client');
+            const btnLock = document.getElementById('btn-admin-lock');
+
+            if (isAdmin) {
+                if (selectorWrap) selectorWrap.classList.remove('hidden');
+                if (staticNameEl) staticNameEl.classList.add('hidden');
+                if (btnNewClient) btnNewClient.classList.remove('hidden');
+                if (roleBadge) {
+                    roleBadge.textContent = 'Admin';
+                    roleBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white';
+                }
+                if (btnLock) btnLock.title = 'Opciones de Administrador / Bloquear';
+            } else {
+                if (selectorWrap) selectorWrap.classList.add('hidden');
+                if (staticNameEl) {
+                    staticNameEl.classList.remove('hidden');
+                    staticNameEl.textContent = client.name;
+                }
+                if (btnNewClient) btnNewClient.classList.add('hidden');
+                if (roleBadge) {
+                    roleBadge.textContent = 'Atleta';
+                    roleBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                }
+                if (btnLock) btnLock.title = 'Acceso Entrenador (PIN)';
+            }
+
             const selector = document.getElementById('client-selector');
             if (selector) {
                 selector.innerHTML = appState.clients.map(c =>
@@ -1359,6 +1496,66 @@
                     sheetsBadge.classList.add('hidden');
                 }
             }
+        }
+
+        function openAdminPinModal() {
+            const isAdmin = (appState.userRole || 'admin') === 'admin';
+            const body = document.getElementById('admin-pin-body');
+            if (isAdmin) {
+                body.innerHTML = `
+                    <p class="text-xs text-slate-600 mb-3">Actualmente estás en <strong>Modo Administrador</strong>. Puedes cambiar al Modo Atleta (vista cliente) o gestionar tus clientes.</p>
+                    <div class="space-y-2">
+                        <button onclick="switchRoleToAthlete()" class="w-full py-3 rounded-2xl bg-brand-800 text-white font-display font-bold text-xs">
+                            Ver App como Cliente (Modo Atleta)
+                        </button>
+                        <button onclick="closeAdminPinModal()" class="w-full py-2.5 rounded-2xl bg-cream-100 text-slate-700 font-semibold text-xs">
+                            Seguir en Modo Admin
+                        </button>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                        <p class="text-xs text-slate-600">Introduce tu PIN de entrenador para desbloquear la gestión de clientes y plantillas:</p>
+                        <input type="password" id="admin-pin-input" maxlength="8" required placeholder="PIN (por defecto: 1234)"
+                               class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-cream-200 text-center font-display font-extrabold text-lg tracking-widest focus:outline-none focus:border-brand-700">
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-display font-bold text-xs">
+                            Entrar como Administrador
+                        </button>
+                    </form>
+                `;
+            }
+            document.getElementById('modal-admin-pin').classList.remove('hidden');
+            document.getElementById('modal-admin-pin').classList.add('flex');
+        }
+
+        function closeAdminPinModal() {
+            document.getElementById('modal-admin-pin').classList.add('hidden');
+            document.getElementById('modal-admin-pin').classList.remove('flex');
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const val = document.getElementById('admin-pin-input').value.trim();
+            if (val === (appState.adminPin || '1234')) {
+                appState.userRole = 'admin';
+                saveState();
+                closeAdminPinModal();
+                updateHeader();
+                renderCurrentTab();
+                showToast('Modo Administrador desbloqueado');
+            } else {
+                showToast('PIN incorrecto', 'warning');
+            }
+        }
+
+        function switchRoleToAthlete() {
+            appState.userRole = 'athlete';
+            saveState();
+            closeAdminPinModal();
+            updateHeader();
+            renderCurrentTab();
+            showToast('Vista cambiada a Modo Atleta (Cliente)', 'info');
         }
 
         function switchClient(clientId) {
@@ -1393,9 +1590,6 @@
             });
         }
 
-        // =========================================================================
-        // 4. CÁLCULOS DE VOLUMEN, 1RM ESTIMADO (EPLEY) Y MOTOR DE ANÁLISIS IA
-        // =========================================================================
         function estimate1RM(kg, reps) {
             if (!kg || kg <= 0) return 0;
             if (!reps || reps <= 1 || reps > 25) return Math.round(kg);
@@ -1549,7 +1743,7 @@
                 goodItems.push(`Sesión ${lastLog.dayTitle} completada (${lastLog.totalSets} series registradas)`);
             }
 
-            const uniqueAdjustments = [...new Set(adjustments)].slice(0, 5);
+            const uniqueAdjustments = [...new Set(adjustments)];
             const uniqueGood = [...new Set(goodItems)].slice(0, 4);
 
             const readinessPct = calculateReadinessScore(client.readiness);
@@ -1560,7 +1754,7 @@
             }
 
             return {
-                statusBadge: errorCount === 0 ? 'Sesión Óptima' : 'Ajustes detectados',
+                statusBadge: errorCount === 0 ? 'Sesión Óptima' : `${uniqueAdjustments.length} ajustes detectados`,
                 headline: errorCount === 0 
                     ? `Ejecución impecable en ${lastLog.dayTitle}. Estás listo para progresar cargas hoy.`
                     : `Cumpliste el volumen de ${lastLog.dayTitle}, pero detecté ${errorCount} desajustes de RIR, reps o carga a corregir hoy:`,
@@ -1569,9 +1763,64 @@
             };
         }
 
-        // =========================================================================
-        // 5. PESTAÑA 1: HOY
-        // =========================================================================
+        function openFullAIModal() {
+            const client = getActiveClient();
+            const ai = generateAIAnalysis(client);
+            const body = document.getElementById('modal-ai-full-body');
+            if (!body) return;
+            body.innerHTML = `
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 font-semibold mb-2">
+                    ${ai.headline}
+                </div>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-700">LISTA COMPLETA DE AJUSTES (${ai.adjustments.length})</p>
+                ${ai.adjustments.map((adj, i) => `
+                    <div class="flex items-start gap-2.5 p-3 rounded-2xl bg-brand-50/70 border border-brand-100 text-slate-800">
+                        <span class="font-display font-extrabold text-brand-800 shrink-0">${i + 1}.</span>
+                        <span class="leading-relaxed">${adj}</span>
+                    </div>
+                `).join('')}
+            `;
+            document.getElementById('modal-ai-full').classList.remove('hidden');
+            document.getElementById('modal-ai-full').classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeFullAIModal() {
+            document.getElementById('modal-ai-full').classList.add('hidden');
+            document.getElementById('modal-ai-full').classList.remove('flex');
+        }
+
+        function determineTodayPendingWorkout(client) {
+            const yesterdayStr = '2026-11-30';
+            const todayIso = '2026-12-01';
+            const logs = client.logs || [];
+            const manualDone = client.completedDates || [];
+
+            const hasYesterdayLog = logs.some(l => l.date === yesterdayStr && l.dayKey === 'lunes') || manualDone.includes(yesterdayStr);
+            if (!hasYesterdayLog && client.plan.lunes) {
+                return {
+                    key: 'lunes',
+                    isDelayed: true,
+                    labelDate: 'Hoy · Martes 1 Dic (Pendiente de ayer Lunes)'
+                };
+            }
+
+            const hasTodayPierna = logs.some(l => l.date === todayIso && l.dayKey === 'martes') || manualDone.includes(todayIso);
+            if (hasTodayPierna && client.plan.jueves) {
+                return {
+                    key: 'jueves',
+                    isDelayed: false,
+                    labelDate: 'Próxima Sesión · Jueves 3 Dic (Martes completado ✅)'
+                };
+            }
+
+            return {
+                key: 'martes',
+                isDelayed: false,
+                labelDate: 'Hoy · Martes 1 Dic'
+            };
+        }
+
         function renderHoyTab(client) {
             const metrics = calculatePlanMetrics(client.plan);
             const ai = generateAIAnalysis(client);
@@ -1580,13 +1829,15 @@
             const r = client.readiness || { sleep: 8, energy: 8, soreness: 4, stress: 3 };
             const readinessScore = calculateReadinessScore(r);
 
-            const todayKey = 'martes';
+            const todayInfo = determineTodayPendingWorkout(client);
+            const todayKey = todayInfo.key;
             const todaySession = client.plan[todayKey] || client.plan.lunes;
             const todayVol = metrics.perDay[todayKey] || { totalSets: 0, totalTonnage: 0 };
+            const visibleAdjustments = ai.adjustments.slice(0, 3);
+            const hiddenCount = Math.max(0, ai.adjustments.length - 3);
 
             return `
             <div class="tab-content space-y-4">
-                <!-- TARJETA SUPERIOR: MÉTRICAS SEMANALES -->
                 <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200/80">
                     <div class="grid grid-cols-2 gap-3 pb-3 border-b border-cream-100">
                         <div class="flex items-center gap-3">
@@ -1625,7 +1876,6 @@
                     </div>
                 </div>
 
-                <!-- CHECK-IN DE BIENESTAR Y FATIGA (READINESS SCORE) -->
                 <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200/80">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
@@ -1657,7 +1907,6 @@
                     </div>
                 </div>
 
-                <!-- BLOQUE DE RECORDATORIOS FIJADOS -->
                 <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200/80">
                     <div class="flex items-center justify-between mb-2.5">
                         <div class="flex items-center gap-2">
@@ -1693,7 +1942,6 @@
                     </div>
                 </div>
 
-                <!-- TARJETA AYUDANTE IA -->
                 <div class="bg-white rounded-[24px] p-5 shadow-soft border border-brand-200/70 relative overflow-hidden">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
@@ -1731,19 +1979,30 @@
                     </div>
 
                     <div class="pt-3 border-t border-cream-200/80">
-                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-700 mb-2">AJUSTES PARA LA SESIÓN DE HOY</p>
+                        <div class="flex items-center justify-between mb-2">
+                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-700">AJUSTES PARA LA SESIÓN DE HOY</p>
+                            ${ai.adjustments.length > 2 ? `
+                                <button onclick="openFullAIModal()" class="text-[11px] font-bold text-brand-800 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-full flex items-center gap-1 transition">
+                                    Ver todos (${ai.adjustments.length}) <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                </button>
+                            ` : ''}
+                        </div>
                         <ul class="space-y-2.5">
-                            ${ai.adjustments.map(adj => `
+                            ${visibleAdjustments.map(adj => `
                                 <li class="flex items-start gap-2.5 text-xs text-slate-700 bg-brand-50/60 p-2.5 rounded-xl border border-brand-100">
                                     <i data-lucide="arrow-up-right" class="w-4 h-4 text-brand-700 shrink-0 mt-0.5"></i>
                                     <span class="leading-relaxed">${adj}</span>
                                 </li>
                             `).join('')}
                         </ul>
+                        ${hiddenCount > 0 ? `
+                            <button onclick="openFullAIModal()" class="mt-2.5 w-full py-2.5 rounded-xl bg-brand-800/10 hover:bg-brand-800/15 text-brand-900 font-display font-bold text-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="list-checks" class="w-3.5 h-3.5"></i> Ver ${hiddenCount} ajuste(s) más en detalle
+                            </button>
+                        ` : ''}
                     </div>
                 </div>
 
-                <!-- TARJETA SESIÓN DE HOY -->
                 <div class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 rounded-[24px] p-5 text-white shadow-lg">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2.5">
@@ -1751,20 +2010,20 @@
                                 ${todaySession.emoji}
                             </div>
                             <div>
-                                <p class="text-[11px] font-medium text-blue-200">Hoy · Martes 1 Dic</p>
-                                <h3 class="font-display font-extrabold text-xl tracking-tight">${todaySession.title}</h3>
+                                <p class="text-[11px] font-medium ${todayInfo.isDelayed ? 'text-amber-300 font-bold' : 'text-blue-200'}">${todayInfo.labelDate}</p>
+                                <h3 class="font-display font-extrabold text-xl tracking-tight">${todaySession.dayName} · ${todaySession.title}</h3>
                             </div>
                         </div>
                         <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">${todayVol.totalSets} series</span>
                     </div>
 
                     <p class="text-xs text-blue-100 mb-4">
-                        ${todaySession.exercises.length} ejercicios planificados · Volumen est. ${todayVol.totalTonnage.toLocaleString()} kg.
+                        ${todayInfo.isDelayed ? 'Ayer no registraste esta sesión, así que hoy toca completarla antes de pasar al siguiente bloque.' : `${todaySession.exercises.length} ejercicios planificados · Volumen est. ${todayVol.totalTonnage.toLocaleString()} kg.`}
                     </p>
 
                     <div class="flex gap-2">
                         <button onclick="startTodayWorkout('${todayKey}')" class="flex-1 bg-white text-brand-900 font-display font-bold text-xs py-3 px-4 rounded-2xl shadow-md hover:bg-blue-50 transition flex items-center justify-center gap-1.5">
-                            <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Registrar Sesión de Hoy
+                            <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Registrar ${todaySession.title}
                         </button>
                         <button onclick="viewDayRoutine('${todayKey}')" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs py-3 px-3.5 rounded-2xl transition">
                             Ver Rutina
@@ -1825,9 +2084,6 @@
             renderCurrentTab();
         }
 
-        // =========================================================================
-        // 6. PESTAÑA 2: RUTINA
-        // =========================================================================
         function renderRutinaTab(client) {
             const metrics = calculatePlanMetrics(client.plan);
             const selectedDay = appState.selectedRoutineDay || 'lunes';
@@ -1836,7 +2092,7 @@
                 { key: 'martes', label: 'Martes', sub: 'Pierna' },
                 { key: 'jueves', label: 'Jueves', sub: 'Empuje' },
                 { key: 'viernes', label: 'Viernes', sub: 'Tirón' },
-                { key: 'resumen', label: 'Total', sub: '98 Ser.' }
+                { key: 'resumen', label: 'Total', sub: `${metrics.weeklyTotalSets} Ser.` }
             ];
 
             let contentHtml = '';
@@ -1897,7 +2153,7 @@
                         </div>
                         <div class="space-y-2.5">
                             ${sortedMuscles.map(([muscle, count]) => {
-                                const pct = Math.round((count / metrics.weeklyTotalSets) * 100);
+                                const pct = Math.round((count / (metrics.weeklyTotalSets || 1)) * 100);
                                 return `
                                 <div>
                                     <div class="flex justify-between text-xs mb-1">
@@ -2109,13 +2365,10 @@
             showToast('Ejercicio eliminado', 'warning');
         }
 
-        // =========================================================================
-        // 7. PESTAÑA 3: REGISTRO Y MONITORIZACIÓN REAL
-        // =========================================================================
         function renderRegistroTab(client) {
             const regDayKey = appState.selectedRegisterDay || 'lunes';
             const dayObj = client.plan[regDayKey] || client.plan.lunes;
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = '2026-12-01';
 
             return `
             <div class="tab-content space-y-4">
@@ -2203,7 +2456,6 @@
                     </button>
                 </form>
 
-                <!-- RÉCORDS PERSONALES (1RM ESTIMADO AUTOMÁTICO) -->
                 <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2">
@@ -2242,7 +2494,6 @@
                     </div>
                 </div>
 
-                <!-- COMPARATIVA DE SESIONES EN EL TIEMPO -->
                 ${renderSessionComparisonCard(client)}
 
                 <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
@@ -2287,7 +2538,7 @@
             const client = getActiveClient();
             const regDayKey = appState.selectedRegisterDay || 'lunes';
             const dayObj = client.plan[regDayKey];
-            const dateVal = document.getElementById('reg-date').value || new Date().toISOString().split('T')[0];
+            const dateVal = document.getElementById('reg-date').value || '2026-12-01';
             const formData = new FormData(e.target);
 
             let totalSets = 0;
@@ -2517,13 +2768,9 @@
             });
         }
 
-        // =========================================================================
-        // 8. PESTAÑA 4: CALENDARIO (PESAS EN ENTRENO Y BATERÍA LLENA EN DESCANSO)
-        // =========================================================================
         function renderCalendarioTab(client) {
-            const selectedDay = appState.selectedCalendarDay || 1;
-            const daysInMonth = 31;
-            const firstWeekdayOffset = 1; // Diciembre 2026 empieza en Martes
+            const selectedDateStr = appState.selectedCalendarDateStr || '2026-12-01';
+            const todayIso = '2026-12-01';
 
             const scheduleMap = {
                 1: 'lunes',
@@ -2532,37 +2779,74 @@
                 5: 'viernes'
             };
 
-            const weekHeaders = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
-            let calendarCells = '';
-
-            for (let i = 0; i < firstWeekdayOffset; i++) {
-                calendarCells += `<div class="h-14"></div>`;
+            const calendarDays = [];
+            const startCal = new Date(2026, 10, 23);
+            for (let i = 0; i < 42; i++) {
+                const cur = new Date(startCal);
+                cur.setDate(startCal.getDate() + i);
+                const yyyy = cur.getFullYear();
+                const mm = String(cur.getMonth() + 1).padStart(2, '0');
+                const dd = String(cur.getDate()).padStart(2, '0');
+                const iso = `${yyyy}-${mm}-${dd}`;
+                const jsDay = cur.getDay();
+                const weekdayNum = jsDay === 0 ? 7 : jsDay;
+                calendarDays.push({
+                    iso,
+                    dayNum: cur.getDate(),
+                    monthIndex: cur.getMonth(),
+                    weekdayNum,
+                    workoutKey: scheduleMap[weekdayNum] || null
+                });
             }
 
-            for (let d = 1; d <= daysInMonth; d++) {
-                const weekdayIdx = (d + firstWeekdayOffset - 1) % 7;
-                const workoutKey = scheduleMap[weekdayIdx + 1];
-                const isWorkout = Boolean(workoutKey);
-                const isSelected = d === selectedDay;
-                const emoji = isWorkout ? '🏋️' : '🔋';
+            const weekHeaders = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+            const clientLogs = client.logs || [];
+            const manualCompletedDates = client.completedDates || [];
 
-                calendarCells += `
-                    <button onclick="selectCalendarDay(${d})" 
+            const calendarCells = calendarDays.map(item => {
+                const isWorkout = Boolean(item.workoutKey);
+                const isSelected = item.iso === selectedDateStr;
+                const isCurrentMonth = item.monthIndex === 11;
+                const isPast = item.iso < todayIso;
+                const isCompleted = clientLogs.some(l => l.date === item.iso) || manualCompletedDates.includes(item.iso);
+                const isMissedPast = isWorkout && isPast && !isCompleted;
+
+                const emoji = isWorkout ? '🏋️' : '🔋';
+                let statusCorner = '';
+                if (isCompleted) {
+                    statusCorner = `<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500"></span>`;
+                } else if (isMissedPast) {
+                    statusCorner = `<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500"></span>`;
+                }
+
+                return `
+                    <button onclick="selectCalendarDate('${item.iso}')" 
                             class="h-14 rounded-2xl flex flex-col items-center justify-center border transition-all relative ${
                                 isSelected 
                                     ? 'bg-brand-800 text-white border-brand-800 shadow-md scale-[1.03]' 
-                                    : isWorkout 
-                                        ? 'bg-white border-brand-200/80 text-slate-800 hover:bg-brand-50' 
-                                        : 'bg-cream-50/90 border-cream-200/70 text-slate-600 hover:bg-white'
-                            }">
-                        <span class="text-[11px] font-bold leading-none mb-1">${d}</span>
+                                    : isMissedPast
+                                        ? 'bg-amber-50/90 border-amber-300 text-slate-800 hover:bg-amber-100/70'
+                                        : isWorkout 
+                                            ? 'bg-white border-brand-200/80 text-slate-800 hover:bg-brand-50' 
+                                            : 'bg-cream-50/90 border-cream-200/70 text-slate-600 hover:bg-white'
+                            } ${!isCurrentMonth && !isSelected ? 'opacity-65' : ''}">
+                        ${statusCorner}
+                        <span class="text-[11px] font-bold leading-none mb-1">${item.dayNum}${!isCurrentMonth ? (item.monthIndex === 10 ? ' Nov' : ' Ene') : ''}</span>
                         <span class="text-base leading-none">${emoji}</span>
                     </button>
                 `;
-            }
+            }).join('');
 
-            const selWeekdayIdx = (selectedDay + firstWeekdayOffset - 1) % 7;
-            const selWorkoutKey = scheduleMap[selWeekdayIdx + 1];
+            const selectedItem = calendarDays.find(d => d.iso === selectedDateStr) || calendarDays.find(d => d.iso === todayIso);
+            const selWorkoutKey = selectedItem.workoutKey;
+            const logForSelectedDate = clientLogs.find(l => l.date === selectedItem.iso);
+            const isManualDoneForDate = manualCompletedDates.includes(selectedItem.iso);
+            const isDoneForDate = Boolean(logForSelectedDate) || isManualDoneForDate;
+            const isSelectedPast = selectedItem.iso < todayIso;
+
+            const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            const formattedSelDate = `${selectedItem.dayNum} de ${monthNames[selectedItem.monthIndex]}`;
+
             const restMessages = [
                 'Descansa para recuperar fuerzas: el músculo crece y se repara mientras descansas.',
                 'Batería al 100%: aprovecha hoy para hidratarte bien, caminar suave y dormir 8 horas.',
@@ -2573,13 +2857,24 @@
             if (selWorkoutKey && client.plan[selWorkoutKey]) {
                 const session = client.plan[selWorkoutKey];
                 const totalSets = session.exercises.reduce((a, e) => a + e.sets.length, 0);
+
+                let statusBanner = '';
+                if (logForSelectedDate) {
+                    statusBanner = `<span class="inline-flex items-center gap-1 text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full mb-2">✅ Entrenamiento completado (${logForSelectedDate.totalTonnage.toLocaleString()} kg)</span>`;
+                } else if (isManualDoneForDate) {
+                    statusBanner = `<span class="inline-flex items-center gap-1 text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full mb-2">✅ Sesión marcada como realizada</span>`;
+                } else if (isSelectedPast) {
+                    statusBanner = `<span class="inline-flex items-center gap-1 text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full mb-2">⏳ Sesión no realizada ese día · Pendiente de recuperar</span>`;
+                }
+
                 detailCardHtml = `
-                    <div class="bg-white rounded-[24px] p-5 shadow-soft border border-brand-200 animate-[fadeIn_0.2s_ease-out]">
+                    <div class="bg-white rounded-[24px] p-5 shadow-soft border ${isSelectedPast && !isDoneForDate ? 'border-amber-300' : isDoneForDate ? 'border-emerald-300' : 'border-brand-200'} animate-[fadeIn_0.2s_ease-out]">
+                        ${statusBanner}
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2.5">
                                 <span class="w-11 h-11 rounded-2xl bg-brand-50 text-2xl flex items-center justify-center">🏋️</span>
                                 <div>
-                                    <span class="text-[11px] font-bold uppercase text-brand-700">${selectedDay} de Diciembre · Día de Entreno</span>
+                                    <span class="text-[11px] font-bold uppercase text-brand-700">${formattedSelDate} · Día de Entreno</span>
                                     <h3 class="font-display font-extrabold text-lg text-slate-900">${session.dayName}: ${session.title}</h3>
                                 </div>
                             </div>
@@ -2598,19 +2893,31 @@
                             `).join('')}
                         </div>
 
-                        <button onclick="startTodayWorkout('${selWorkoutKey}')" class="w-full py-3 rounded-2xl bg-brand-800 text-white font-display font-bold text-xs shadow-md hover:bg-brand-700 transition">
-                            Ir a Registrar este Entrenamiento
-                        </button>
+                        <div class="space-y-2">
+                            <button type="button" onclick="toggleCalendarSessionCompleted('${selectedItem.iso}', '${selWorkoutKey}')" 
+                                    class="w-full py-3 rounded-2xl font-display font-bold text-xs transition flex items-center justify-center gap-1.5 border ${
+                                        isDoneForDate 
+                                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100' 
+                                            : 'bg-emerald-600 text-white border-emerald-600 shadow-sm hover:bg-emerald-500'
+                                    }">
+                                <i data-lucide="${isDoneForDate ? 'rotate-ccw' : 'check-circle-2'}" class="w-4 h-4"></i>
+                                ${isDoneForDate ? 'Sesión Realizada (Pulsa para desmarcar)' : 'Marcar Sesión como Realizada'}
+                            </button>
+
+                            <button onclick="startTodayWorkout('${selWorkoutKey}')" class="w-full py-3 rounded-2xl bg-brand-800 text-white font-display font-bold text-xs shadow-md hover:bg-brand-700 transition">
+                                ${isSelectedPast && !isDoneForDate ? `Registrar Cargas de ${session.title} Hoy` : 'Ir a Registrar Cargas Serie por Serie'}
+                            </button>
+                        </div>
                     </div>
                 `;
             } else {
-                const msg = restMessages[selectedDay % restMessages.length];
+                const msg = restMessages[selectedItem.dayNum % restMessages.length];
                 detailCardHtml = `
                     <div class="bg-gradient-to-br from-emerald-50 to-teal-50/70 rounded-[24px] p-5 shadow-soft border border-emerald-200/80 animate-[fadeIn_0.2s_ease-out]">
                         <div class="flex items-center gap-3 mb-2.5">
                             <span class="w-12 h-12 rounded-2xl bg-white shadow-sm text-2xl flex items-center justify-center">🔋</span>
                             <div>
-                                <span class="text-[11px] font-bold uppercase text-emerald-700">${selectedDay} de Diciembre · Descanso Programado</span>
+                                <span class="text-[11px] font-bold uppercase text-emerald-700">${formattedSelDate} · Descanso Programado</span>
                                 <h3 class="font-display font-extrabold text-lg text-slate-900">Descansa para recuperar fuerzas</h3>
                             </div>
                         </div>
@@ -2624,15 +2931,18 @@
             return `
             <div class="tab-content space-y-4">
                 <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200">
-                    <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center justify-between mb-2">
                         <div>
-                            <h2 class="font-display font-extrabold text-lg text-slate-900">Diciembre 2026</h2>
-                            <p class="text-xs text-slate-500">Pulsa cualquier día para ver tu plan o descanso</p>
+                            <h2 class="font-display font-extrabold text-lg text-slate-900">Nov – Dic 2026</h2>
+                            <p class="text-xs text-slate-500">Incluye días anteriores y estado de cumplimiento</p>
                         </div>
-                        <div class="flex items-center gap-2 text-[11px] font-semibold">
-                            <span class="bg-brand-50 text-brand-800 px-2 py-1 rounded-lg">🏋️ Entreno</span>
-                            <span class="bg-emerald-50 text-emerald-800 px-2 py-1 rounded-lg">🔋 Descanso</span>
-                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold mb-3">
+                        <span class="bg-brand-50 text-brand-800 px-2 py-1 rounded-lg">🏋️ Entreno</span>
+                        <span class="bg-emerald-50 text-emerald-800 px-2 py-1 rounded-lg">🔋 Descanso</span>
+                        <span class="bg-emerald-100/70 text-emerald-900 px-2 py-1 rounded-lg flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Hecho</span>
+                        <span class="bg-amber-100/80 text-amber-900 px-2 py-1 rounded-lg flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Pendiente</span>
                     </div>
 
                     <div class="grid grid-cols-7 gap-1.5 text-center mb-1.5">
@@ -2649,15 +2959,30 @@
             `;
         }
 
-        function selectCalendarDay(dayNum) {
-            appState.selectedCalendarDay = dayNum;
+        function selectCalendarDate(isoStr) {
+            appState.selectedCalendarDateStr = isoStr;
             saveState();
             renderCurrentTab();
         }
 
-        // =========================================================================
-        // 9. PESTAÑA 5: AJUSTES, PERFIL BIOMÉTRICO, LOGO APP Y GOOGLE SHEETS/FORMS
-        // =========================================================================
+        function toggleCalendarSessionCompleted(isoStr, workoutKey) {
+            const client = getActiveClient();
+            if (!client.completedDates) client.completedDates = [];
+            const idx = client.completedDates.indexOf(isoStr);
+
+            if (idx >= 0) {
+                client.completedDates.splice(idx, 1);
+                saveState();
+                renderCurrentTab();
+                showToast('Sesión desmarcada. Se vuelve a mostrar como pendiente en Hoy', 'info');
+            } else {
+                client.completedDates.push(isoStr);
+                saveState();
+                renderCurrentTab();
+                showToast('¡Sesión marcada como realizada! Pestaña Hoy sincronizada', 'success');
+            }
+        }
+
         function calculateAge(birthDateStr) {
             if (!birthDateStr) return null;
             const birth = new Date(birthDateStr);
@@ -2673,24 +2998,16 @@
 
         function calculateBiometrics(client) {
             const age = calculateAge(client.birthDate);
-            const h = parseFloat(client.height) || 0;
-            const w = parseFloat(client.weight) || 0;
-            const bmi = (h > 0 && w > 0) ? (w / Math.pow(h / 100, 2)).toFixed(1) : '--';
-            let bmr = '--';
-            if (h > 0 && w > 0 && age !== null) {
-                const base = (10 * w) + (6.25 * h) - (5 * age);
-                bmr = Math.round(client.sex === 'Mujer' ? base - 161 : base + 5) + ' kcal';
-            }
-            return { age, bmi, bmr };
+            return { age };
         }
 
         function renderAjustesTab(client) {
             const bio = calculateBiometrics(client);
             const brandLogoSrc = getActiveBrandLogo();
+            const isAdmin = (appState.userRole || 'admin') === 'admin';
 
             return `
             <div class="tab-content space-y-4">
-                <!-- TARJETA PERFIL CON BANNER Y AVATAR -->
                 <div class="bg-white rounded-[28px] overflow-hidden shadow-soft border border-cream-200">
                     <div class="h-32 w-full bg-brand-900 relative">
                         <img src="${client.banner}" onerror="this.src='https://placehold.co/800x300/1E3A8A/FFFFFF?text=STE-COACH'" 
@@ -2711,9 +3028,15 @@
                                     <input type="file" accept="image/*" onchange="handleImageUpload(event, 'avatar')" class="hidden">
                                 </label>
                             </div>
-                            <button onclick="openNewClientModal()" class="bg-brand-50 text-brand-800 border border-brand-200 font-bold text-xs px-3.5 py-2 rounded-2xl hover:bg-brand-100 flex items-center gap-1.5">
-                                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Nuevo Cliente
-                            </button>
+                            ${isAdmin ? `
+                                <button onclick="openNewClientModal()" class="bg-brand-50 text-brand-800 border border-brand-200 font-bold text-xs px-3.5 py-2 rounded-2xl hover:bg-brand-100 flex items-center gap-1.5">
+                                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Nuevo Cliente
+                                </button>
+                            ` : `
+                                <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px] px-3 py-1.5 rounded-2xl">
+                                    Perfil Personalizable
+                                </span>
+                            `}
                         </div>
 
                         <h2 class="font-display font-extrabold text-xl text-slate-900">${client.name}</h2>
@@ -2723,7 +3046,34 @@
                     </div>
                 </div>
 
-                <!-- IDENTIDAD DE MARCA Y LOGO STE-COACH -->
+                ${isAdmin ? `
+                <div class="bg-slate-900 text-white rounded-[24px] p-5 shadow-md space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-2xl bg-brand-600 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-sm">Panel Administrador STE-COACH</h3>
+                                <p class="text-[11px] text-slate-400">Envía a ${client.name.split(' ')[0]} su app personal</p>
+                            </div>
+                        </div>
+                        <button onclick="switchRoleToAthlete()" class="text-[11px] font-bold bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-xl text-blue-300">
+                            Vista Cliente
+                        </button>
+                    </div>
+                    <button type="button" onclick="copyShareMessage()" class="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-display font-bold text-xs shadow-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="send" class="w-4 h-4"></i> Copiar Enlace Único de ${client.name.split(' ')[0]} (WhatsApp)
+                    </button>
+                    <div class="flex items-center gap-2 pt-1">
+                        <input type="text" id="admin-new-pin" value="${appState.adminPin || '1234'}" maxlength="8" placeholder="PIN Admin"
+                               class="w-28 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-center text-white">
+                        <button type="button" onclick="updateAdminPin()" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
+                            Cambiar PIN Admin
+                        </button>
+                    </div>
+                </div>
+
                 <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-14 h-14 rounded-full overflow-hidden bg-black border-2 border-red-600/50 shadow-md shrink-0 flex items-center justify-center">
@@ -2739,8 +3089,8 @@
                         <input type="file" accept="image/*" onchange="handleBrandLogoUpload(event)" class="hidden">
                     </label>
                 </div>
+                ` : ''}
 
-                <!-- REVISIONES MENSUALES (GOOGLE FORMS) -->
                 <div class="bg-gradient-to-r from-brand-900 to-brand-700 rounded-[24px] p-5 text-white shadow-md">
                     <div class="flex items-center gap-3 mb-2.5">
                         <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
@@ -2757,7 +3107,6 @@
                     </a>
                 </div>
 
-                <!-- FORMULARIO DE DATOS DEL ATLETA, CONTACTO, BIOMETRÍA Y GOOGLE SHEETS -->
                 <form onsubmit="saveProfileSettings(event)" class="bg-white rounded-[24px] p-5 shadow-soft border border-cream-200 space-y-3.5">
                     <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
                         <i data-lucide="user-cog" class="w-4 h-4 text-brand-700"></i> Datos Personales y Biometría
@@ -2860,7 +3209,7 @@
 
                     <div class="flex gap-2 pt-1">
                         <button type="submit" class="flex-1 py-3 rounded-2xl bg-brand-800 text-white font-display font-bold text-xs shadow-md hover:bg-brand-700 transition">
-                            Guardar Perfil y Vínculos
+                            Guardar Perfil y Datos
                         </button>
                         <button type="button" onclick="exportToSheetsClipboard()" class="px-3.5 py-3 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs hover:bg-emerald-100 flex items-center gap-1" title="Copiar datos para pegar en Google Sheets">
                             <i data-lucide="copy" class="w-3.5 h-3.5"></i> Exportar Sheets
@@ -2868,7 +3217,6 @@
                     </div>
                 </form>
 
-                <!-- DESCARGAR APP EN EL TELÉFONO Y ENVIAR A CLIENTES -->
                 <div class="bg-white rounded-[24px] p-5 shadow-soft border border-brand-200/80 space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
@@ -2884,16 +3232,12 @@
                             Instalar App
                         </button>
                     </div>
-                    <button onclick="copyShareMessage()" class="w-full py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="send" class="w-3.5 h-3.5 text-brand-800"></i> Copiar enlace e instrucciones para WhatsApp
-                    </button>
                 </div>
 
-                <!-- COPIA DE SEGURIDAD TOTAL (JSON EXPORTAR / IMPORTAR) -->
                 <div class="bg-white rounded-[24px] p-4 shadow-soft border border-cream-200 space-y-2.5">
                     <div class="flex items-center gap-2">
                         <i data-lucide="database" class="w-4 h-4 text-brand-800"></i>
-                        <h3 class="font-display font-bold text-xs text-slate-900">Copia de Seguridad de Clientes y Rutinas</h3>
+                        <h3 class="font-display font-bold text-xs text-slate-900">Copia de Seguridad de Datos</h3>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" onclick="exportFullBackupJSON()" class="py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-1.5">
@@ -2907,6 +3251,17 @@
                 </div>
             </div>
             `;
+        }
+
+        function updateAdminPin() {
+            const val = document.getElementById('admin-new-pin').value.trim();
+            if (val.length < 4) {
+                showToast('El PIN debe tener al menos 4 dígitos', 'warning');
+                return;
+            }
+            appState.adminPin = val;
+            saveState();
+            showToast('PIN de Administrador actualizado');
         }
 
         function handleBrandLogoUpload(event) {
@@ -3017,9 +3372,6 @@
             reader.readAsText(file);
         }
 
-        // =========================================================================
-        // 10. GESTIÓN DE NUEVOS CLIENTES
-        // =========================================================================
         function openNewClientModal() {
             document.getElementById('modal-new-client').classList.remove('hidden');
             document.getElementById('modal-new-client').classList.add('flex');
@@ -3068,7 +3420,7 @@
                 googleFormsUrl: 'https://docs.google.com/forms/',
                 googleSheetsUrl: '',
                 readiness: {
-                    date: new Date().toISOString().split('T')[0],
+                    date: '2026-12-01',
                     sleep: 8,
                     energy: 8,
                     soreness: 4,
@@ -3077,6 +3429,7 @@
                 reminders: [
                     { id: Date.now(), text: 'Bienvenido a STE-COACH. Registra tus primeras series para activar el análisis IA.', pinned: true }
                 ],
+                completedDates: [],
                 plan: basePlan,
                 logs: []
             });
@@ -3089,9 +3442,6 @@
             showToast(`Cliente ${name} registrado correctamente`);
         }
 
-        // =========================================================================
-        // 11. RENDERIZADO PRINCIPAL E INICIALIZACIÓN
-        // =========================================================================
         function renderCurrentTab() {
             const client = getActiveClient();
             const container = document.getElementById('main-content');
@@ -3114,6 +3464,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            checkIncomingAthleteLink();
             setupDynamicPWA();
             updateHeader();
             updateNavButtons();
